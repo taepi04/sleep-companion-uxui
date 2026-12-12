@@ -1,52 +1,58 @@
 @import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 @import 'tailwindcss';
 
-/* ───────────────────────────────────────────
-   Design tokens — Midnight 70 · Dark Neutral 20 · Soft Accent 10
-   ─────────────────────────────────────────── */
+/* ════════════════════════════════════════════════════════════════
+   Midnight Color System — 모든 색은 여기서만 정의한다.
+   페이지 · 컴포넌트에서는 아래 토큰 이름만 사용한다.
+   (예외: 기획서 속 앱 컬러 견본처럼 '데이터'로서의 색)
+   ════════════════════════════════════════════════════════════════ */
 @theme {
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
     'Noto Sans KR', 'Malgun Gothic', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Midnight Blue (primary background) */
-  --color-night-950: #05070f;
-  --color-night-900: #070b1a;
-  --color-night-800: #0b1230;
-  --color-night-700: #101a40;
-  --color-night-600: #18265a;
+  /* ── 1. Background hierarchy ── */
+  --color-night: #080e1c; /* Main background — Midnight Navy */
+  --color-deep: #101a30; /* Section background — Deep Navy */
+  --color-card: #19263d; /* Card — Dark Slate */
+  --color-elevated: #24334b; /* Elevated surface */
+  --color-overlay: rgb(8 14 28 / 0.82); /* Overlay — 반투명 딥 네이비 */
+  --color-midnight: #18224a; /* 그라데이션 시작색 — Midnight Blue */
 
-  /* Dark Neutral (secondary background) */
-  --color-slate-950: #080b14;
-  --color-slate-900: #0c111f;
-  --color-slate-800: #121a2e;
-  --color-slate-700: #1a2440;
+  /* ── 2. Accent ── */
+  --color-soft-blue: #a8c7e8;
+  --color-moonlight: #dce8f5;
+  --color-lavender: #b9a9e8;
 
-  /* Text */
-  --color-ink: #f5f7fb;
-  --color-ink-soft: #dce1ec;
-  --color-mute: #9aa3b8;
-  --color-mute-2: #6f7891;
+  /* ── 3. Typography ── */
+  --color-title: #ffffff; /* 메인 타이틀 */
+  --color-heading: #eef2f8; /* 섹션 타이틀 — 소프트 화이트 */
+  --color-body: #cdd6e2; /* 본문 — 라이트 그레이 */
+  --color-muted: #9aa8ba; /* 설명 · 보조 — Cool Gray */
+  --color-faint: #8190a6; /* 캡션 · 출처 */
 
-  /* Soft accent (limited use) */
-  --color-lavender: #b7a8ff;
-  --color-moon: #a9c8ff;
-  --color-soft-blue: #7fa3e6;
+  /* ── 4. Lines ── */
+  --color-line: rgb(168 199 232 / 0.12); /* Border — 낮은 대비의 블루 그레이 */
+  --color-line-strong: rgb(168 199 232 / 0.22);
+  --color-divider: rgb(154 168 186 / 0.12); /* Divider — 은은한 네이비 그레이 */
 
-  /* Highlight (moonlight) */
-  --color-ivory: #f2ead3;
-  --color-pale: #dce9ff;
+  /* ── 5. States ── */
+  --color-hover: rgb(168 199 232 / 0.06); /* 배경이 미세하게 밝아짐 */
+  --color-active: #b9a9e8;
+  --color-focus: #a8c7e8;
+  --color-disabled: #4c5a72;
+  --color-disabled-bg: #19263d;
 
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.14);
+  /* ── 6. 밝은 원본 도판 받침 (흰 바탕 다이어그램용) ── */
+  --color-paper: #f1f4f9;
 
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
-    background: var(--color-night-950);
-    color: var(--color-ink);
+    background: var(--color-night);
+    color: var(--color-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -63,13 +69,13 @@
     min-width: 0;
   }
   ::selection {
-    background: rgb(183 168 255 / 0.35);
-    color: var(--color-ink);
+    background: rgb(185 169 232 / 0.35);
+    color: var(--color-title);
   }
   :focus-visible {
-    outline: 2px solid var(--color-moon);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -98,59 +104,202 @@
     margin-inline: auto;
     padding-inline: clamp(20px, 5vw, 40px);
   }
-  /* Type scale */
+
+  /* ── Type scale ── */
   .t-display {
     font-size: clamp(3rem, 9vw, 7.5rem);
     line-height: 1.02;
     letter-spacing: -0.045em;
     font-weight: 700;
+    color: var(--color-title);
   }
   .t-h1 {
     font-size: clamp(2.4rem, 5.6vw, 4.5rem);
     line-height: 1.1;
     letter-spacing: -0.04em;
     font-weight: 700;
+    color: var(--color-title);
   }
   .t-h2 {
     font-size: clamp(1.9rem, 3.8vw, 3rem);
     line-height: 1.18;
     letter-spacing: -0.035em;
     font-weight: 700;
+    color: var(--color-heading);
   }
   .t-h3 {
     font-size: clamp(1.3rem, 2vw, 1.6rem);
     line-height: 1.35;
     letter-spacing: -0.025em;
     font-weight: 650;
+    color: var(--color-heading);
   }
   .t-lead {
     font-size: clamp(1.1rem, 1.6vw, 1.35rem);
     line-height: 1.65;
     letter-spacing: -0.015em;
-    color: var(--color-ink-soft);
+    color: var(--color-body);
   }
   .t-body {
     font-size: 1.0625rem;
     line-height: 1.75;
     letter-spacing: -0.01em;
-    color: var(--color-mute);
+    color: var(--color-body);
   }
   .t-eyebrow {
     font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-moon);
+    color: var(--color-soft-blue);
   }
   .t-caption {
     font-size: 0.8125rem;
     line-height: 1.6;
-    color: var(--color-mute-2);
+    color: var(--color-faint);
   }
-  .hairline {
-    border-color: var(--color-line);
+  .t-accent {
+    color: var(--color-soft-blue);
   }
-  /* Data table */
+
+  /* ── Surfaces ── */
+  .surface-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+  }
+  .surface-glass {
+    background: linear-gradient(180deg, rgb(36 51 75 / 0.55), rgb(25 38 61 / 0.45));
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  }
+  .surface-elevated {
+    background: var(--color-elevated);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 1rem;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition:
+      background-color 0.35s var(--ease-calm),
+      color 0.35s var(--ease-calm),
+      border-color 0.35s var(--ease-calm),
+      transform 0.35s var(--ease-calm);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    background: var(--color-disabled-bg);
+    color: var(--color-disabled);
+    border-color: transparent;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .btn-primary {
+    background: var(--color-soft-blue);
+    color: var(--color-night);
+  }
+  .btn-primary:hover {
+    background: var(--color-moonlight);
+  }
+  .btn-primary:active {
+    background: var(--color-lavender);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-heading);
+  }
+  .btn-ghost:hover {
+    background: var(--color-hover);
+    border-color: rgb(168 199 232 / 0.4);
+  }
+  .btn-ghost:active {
+    border-color: var(--color-lavender);
+    color: var(--color-lavender);
+  }
+  .btn-sm {
+    padding: 0.45rem 1rem;
+    font-size: 0.8rem;
+  }
+  .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    color: var(--color-heading);
+    transition: background-color 0.3s var(--ease-calm);
+  }
+  .btn-icon:hover {
+    background: var(--color-elevated);
+  }
+
+  /* ── Link ── */
+  .link {
+    color: var(--color-soft-blue);
+    transition: color 0.3s var(--ease-calm);
+  }
+  .link:hover {
+    color: var(--color-moonlight);
+  }
+  .link:active {
+    color: var(--color-lavender);
+  }
+
+  /* ── Chip (페이지 내 목차 · 탭) ── */
+  .chip {
+    border-radius: 9999px;
+    border: 1px solid var(--color-line-strong);
+    padding: 0.5rem 1rem;
+    font-size: 0.82rem;
+    color: var(--color-muted);
+    transition:
+      background-color 0.3s var(--ease-calm),
+      color 0.3s var(--ease-calm),
+      border-color 0.3s var(--ease-calm);
+  }
+  .chip:hover {
+    background: var(--color-hover);
+    color: var(--color-heading);
+  }
+  .chip[aria-selected='true'],
+  .chip[aria-current='true'] {
+    background: var(--color-soft-blue);
+    border-color: var(--color-soft-blue);
+    color: var(--color-night);
+    font-weight: 600;
+  }
+
+  /* ── Icon circle ── */
+  .icon-orb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    color: var(--color-soft-blue);
+    background: radial-gradient(circle at 50% 35%, rgb(168 199 232 / 0.18), rgb(25 38 61 / 0.9) 70%);
+    border: 1px solid var(--color-line-strong);
+  }
+
+  /* ── Data table ── */
   .data-table {
     width: 100%;
     border-collapse: collapse;
@@ -160,7 +309,7 @@
   .data-table th {
     text-align: left;
     font-weight: 600;
-    color: var(--color-ink-soft);
+    color: var(--color-muted);
     font-size: 0.8125rem;
     letter-spacing: 0.02em;
     padding: 0.75rem 1rem;
@@ -169,37 +318,72 @@
   }
   .data-table td {
     padding: 0.95rem 1rem;
-    border-bottom: 1px solid var(--color-line);
-    color: var(--color-mute);
+    border-bottom: 1px solid var(--color-divider);
+    color: var(--color-body);
     vertical-align: top;
   }
   .data-table td:first-child {
-    color: var(--color-ink);
+    color: var(--color-heading);
     font-weight: 550;
   }
   .data-table tbody tr {
     transition: background-color 0.3s var(--ease-calm);
   }
   .data-table tbody tr:hover {
-    background: rgb(255 255 255 / 0.02);
+    background: var(--color-hover);
   }
 }
 
-/* Hero night sky — 정적인 별빛, 은은한 달빛 */
+/* ════════════════════════════════════════════════════════════════
+   Gradient & Lighting — 은은한 달빛. 네온 · 과한 번짐 없음.
+   ════════════════════════════════════════════════════════════════ */
+.bg-hero {
+  background:
+    radial-gradient(70% 55% at 78% 18%, rgb(168 199 232 / 0.16), transparent 70%),
+    radial-gradient(45% 40% at 15% 85%, rgb(185 169 232 / 0.08), transparent 70%),
+    linear-gradient(180deg, var(--color-midnight) 0%, var(--color-deep) 58%, var(--color-night) 100%);
+}
+.bg-page-hero {
+  background:
+    radial-gradient(55% 70% at 85% 0%, rgb(168 199 232 / 0.12), transparent 70%),
+    linear-gradient(180deg, var(--color-midnight) 0%, var(--color-deep) 100%);
+}
+.bg-band {
+  background: linear-gradient(180deg, var(--color-deep) 0%, var(--color-night) 100%);
+}
+.bg-band-up {
+  background: linear-gradient(180deg, var(--color-night) 0%, var(--color-deep) 100%);
+}
+.glow-moon {
+  background: radial-gradient(circle, rgb(168 199 232 / 0.22) 0%, rgb(168 199 232 / 0.07) 38%, transparent 66%);
+}
+.glow-lavender {
+  background: radial-gradient(circle, rgb(185 169 232 / 0.16) 0%, transparent 65%);
+}
+/* 초승달: 원 + 그림자 마스크 */
+.moon-crescent {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, var(--color-moonlight) 0%, #c6d6ea 42%, var(--color-soft-blue) 100%);
+  -webkit-mask-image: radial-gradient(circle at 74% 30%, transparent 0 46%, #000 46.6%);
+  mask-image: radial-gradient(circle at 74% 30%, transparent 0 46%, #000 46.6%);
+  box-shadow: 0 0 80px 10px rgb(168 199 232 / 0.12);
+}
+
+/* 정적인 별빛 */
 .sky-stars {
   background-image:
-    radial-gradient(1px 1px at 12% 22%, rgb(255 255 255 / 0.55), transparent 60%),
-    radial-gradient(1px 1px at 27% 68%, rgb(255 255 255 / 0.35), transparent 60%),
-    radial-gradient(1.4px 1.4px at 41% 14%, rgb(220 233 255 / 0.6), transparent 60%),
-    radial-gradient(1px 1px at 58% 42%, rgb(255 255 255 / 0.3), transparent 60%),
-    radial-gradient(1px 1px at 66% 78%, rgb(255 255 255 / 0.4), transparent 60%),
-    radial-gradient(1.2px 1.2px at 79% 18%, rgb(183 168 255 / 0.6), transparent 60%),
-    radial-gradient(1px 1px at 88% 56%, rgb(255 255 255 / 0.35), transparent 60%),
-    radial-gradient(1px 1px at 7% 84%, rgb(255 255 255 / 0.3), transparent 60%),
-    radial-gradient(1px 1px at 34% 38%, rgb(255 255 255 / 0.25), transparent 60%),
-    radial-gradient(1.3px 1.3px at 93% 88%, rgb(220 233 255 / 0.45), transparent 60%),
-    radial-gradient(1px 1px at 51% 90%, rgb(255 255 255 / 0.25), transparent 60%),
-    radial-gradient(1px 1px at 72% 6%, rgb(255 255 255 / 0.35), transparent 60%);
+    radial-gradient(1px 1px at 12% 22%, rgb(220 232 245 / 0.55), transparent 60%),
+    radial-gradient(1px 1px at 27% 68%, rgb(220 232 245 / 0.35), transparent 60%),
+    radial-gradient(1.4px 1.4px at 41% 14%, rgb(220 232 245 / 0.6), transparent 60%),
+    radial-gradient(1px 1px at 58% 42%, rgb(220 232 245 / 0.3), transparent 60%),
+    radial-gradient(1px 1px at 66% 78%, rgb(220 232 245 / 0.4), transparent 60%),
+    radial-gradient(1.2px 1.2px at 79% 18%, rgb(185 169 232 / 0.6), transparent 60%),
+    radial-gradient(1px 1px at 88% 56%, rgb(220 232 245 / 0.35), transparent 60%),
+    radial-gradient(1px 1px at 7% 84%, rgb(220 232 245 / 0.3), transparent 60%),
+    radial-gradient(1px 1px at 34% 38%, rgb(220 232 245 / 0.25), transparent 60%),
+    radial-gradient(1.3px 1.3px at 93% 88%, rgb(168 199 232 / 0.45), transparent 60%),
+    radial-gradient(1px 1px at 51% 90%, rgb(220 232 245 / 0.25), transparent 60%),
+    radial-gradient(1px 1px at 72% 6%, rgb(220 232 245 / 0.35), transparent 60%);
 }
 
 @keyframes twinkle {

@@ -75,8 +75,8 @@ export default function Overview() {
         <div className="mt-24 grid gap-12 md:mt-32 md:grid-cols-3 md:gap-10">
           {CORES.map((c, i) => (
             <Reveal key={c.k} delay={i * 0.06} className="border-t border-line-strong pt-8">
-              <p className="font-mono text-xs text-mute-2">핵심 {i + 1}</p>
-              <h3 className="t-h3 mt-4 text-ink">{c.k}</h3>
+              <p className="font-mono text-xs text-faint">핵심 {i + 1}</p>
+              <h3 className="t-h3 mt-4">{c.k}</h3>
               <p className="t-body mt-4">{c.d}</p>
             </Reveal>
           ))}
@@ -107,12 +107,12 @@ export default function Overview() {
 
       <Section id="values" tone="night">
         <SectionHeader eyebrow="5 Core Values" title="다섯 가지 핵심 가치" source="11주차 기획서 수정본 · 1-2" />
-        <div className="divide-y divide-line border-y border-line">
+        <div className="divide-y divide-divider border-y border-line">
           {VALUES.map((v, i) => (
             <Reveal key={v.en} delay={i * 0.04} className="grid gap-3 py-9 md:grid-cols-[220px_1fr] md:gap-12">
               <div>
-                <p className="font-mono text-xs tracking-widest text-moon">{v.en}</p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-ink">{v.ko}</h3>
+                <p className="font-mono text-xs tracking-widest text-soft-blue">{v.en}</p>
+                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-heading">{v.ko}</h3>
               </div>
               <p className="t-body self-center">{v.d}</p>
             </Reveal>
@@ -128,7 +128,7 @@ export default function Overview() {
         <div className="mt-24 grid gap-14 md:mt-32 md:grid-cols-2 md:gap-16">
           <Reveal>
             <p className="t-eyebrow mb-4">North Star · 4주차</p>
-            <h3 className="t-h3 text-ink">북극성</h3>
+            <h3 className="t-h3">북극성</h3>
             <p className="t-body mt-4">
               전 세계 어린이 사용자가 자신만의 외계인 친구를 직접 만들고 가상 우주 공간을 자유롭게 꾸미며, 밤과 어두운
               공간에 대한 두려움을 친근한 탐험 놀이로 극복할 수 있도록 돕는다.
@@ -136,7 +136,7 @@ export default function Overview() {
           </Reveal>
           <Reveal delay={0.08}>
             <p className="t-eyebrow mb-4">North Star Metric · 7주차</p>
-            <h3 className="t-h3 text-ink">주간 의미 있는 우주 경험 완료 어린이 수</h3>
+            <h3 className="t-h3">주간 의미 있는 우주 경험 완료 어린이 수</h3>
             <p className="t-body mt-4">
               한 주 동안 핵심 활동 중 하나 이상을 완료한 고유 사용자 수 — 외계인을 만들고 저장 · 가상 지도 꾸미고 저장 ·
               탐험 미션 완료 · 밤 친구 활동 완료.

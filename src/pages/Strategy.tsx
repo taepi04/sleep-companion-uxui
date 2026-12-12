@@ -181,16 +181,16 @@ function FlowRow({ title, steps }: { title: string; steps: string[][] }) {
   return (
     <div>
       <Reveal>
-        <h3 className="mb-8 text-sm font-semibold tracking-wide text-ink-soft">{title}</h3>
+        <h3 className="mb-8 text-sm font-semibold tracking-wide text-body">{title}</h3>
       </Reveal>
-      <ol className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-6">
+      <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
         {steps.map(([t, d], i) => (
-          <Reveal as="li" key={t} delay={i * 0.05} className="relative bg-night-950 p-6">
-            <span className="font-mono text-xs text-moon">STEP {i + 1}</span>
-            <p className="mt-3 font-semibold tracking-tight text-ink">{t}</p>
-            <p className="mt-2 text-sm leading-relaxed text-mute">{d}</p>
+          <Reveal as="li" key={t} delay={i * 0.05} className="relative surface-card p-6">
+            <span className="font-mono text-xs text-soft-blue">STEP {i + 1}</span>
+            <p className="mt-3 font-semibold tracking-tight text-heading">{t}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{d}</p>
             {i < steps.length - 1 && (
-              <ArrowRight className="absolute right-3 top-6 hidden h-4 w-4 text-mute-2 lg:block" aria-hidden />
+              <ArrowRight className="absolute right-3 top-6 hidden h-4 w-4 text-faint lg:block" aria-hidden />
             )}
           </Reveal>
         ))}
@@ -203,20 +203,20 @@ function IaColumn({ mode, sub, nodes }: { mode: string; sub: string; nodes: Node
   return (
     <div>
       <div className="mb-6 flex items-baseline justify-between border-b border-line-strong pb-4">
-        <p className="font-semibold text-ink">{mode}</p>
-        <p className="text-xs text-mute-2">{sub}</p>
+        <p className="font-semibold text-heading">{mode}</p>
+        <p className="text-xs text-faint">{sub}</p>
       </div>
       <ul className="space-y-px">
         {nodes.map((n) => (
           <li key={n.hash} className="grid gap-3 border-b border-line py-5 sm:grid-cols-[150px_1fr]">
             <div>
-              <p className="font-medium text-ink">{n.name}</p>
-              <p className="mt-1 font-mono text-xs text-moon">{n.hash}</p>
-              {n.note && <p className="mt-1 text-xs text-mute-2">{n.note}</p>}
+              <p className="font-medium text-heading">{n.name}</p>
+              <p className="mt-1 font-mono text-xs text-soft-blue">{n.hash}</p>
+              {n.note && <p className="mt-1 text-xs text-faint">{n.note}</p>}
             </div>
             <div className="flex flex-wrap gap-1.5">
               {n.items.map((it) => (
-                <span key={it} className="rounded-md border border-line bg-white/[0.02] px-2.5 py-1 text-[0.8rem] leading-snug text-mute">
+                <span key={it} className="rounded-md border border-line bg-card px-2.5 py-1 text-[0.8rem] leading-snug text-muted">
                   {it}
                 </span>
               ))}
@@ -257,10 +257,10 @@ export default function Strategy() {
               <tr key={k}>
                 <td className="whitespace-nowrap">
                   {k}
-                  {s && <span className="mt-1 block text-xs font-normal text-mute-2">{s}</span>}
+                  {s && <span className="mt-1 block text-xs font-normal text-faint">{s}</span>}
                 </td>
                 <td>{d}</td>
-                <td className="!text-ink-soft">{r}</td>
+                <td className="!text-body">{r}</td>
               </tr>
             ))}
           </tbody>
@@ -288,7 +288,7 @@ export default function Strategy() {
               <tr key={a}>
                 <td className="whitespace-nowrap">{a}</td>
                 <td>{b}</td>
-                <td className="whitespace-nowrap !font-semibold !text-ivory">{c}</td>
+                <td className="whitespace-nowrap !font-semibold !text-soft-blue">{c}</td>
                 <td>{d}</td>
               </tr>
             ))}
@@ -309,20 +309,20 @@ export default function Strategy() {
         <div className="grid gap-12 md:grid-cols-3 md:gap-10">
           {GUIDES.map((g, i) => (
             <Reveal key={g.no} delay={i * 0.06} className="border-t border-line-strong pt-8">
-              <p className="font-mono text-xs text-mute-2">{g.no}</p>
-              <h3 className="t-h3 mt-3 text-ink">{g.name}</h3>
+              <p className="font-mono text-xs text-faint">{g.no}</p>
+              <h3 className="t-h3 mt-3">{g.name}</h3>
               <p className="t-body mt-4 !text-[0.98rem]">{g.d}</p>
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
-          <div className="bg-night-950 p-8">
-            <p className="text-xs font-medium tracking-wide text-moon">권장 연출</p>
-            <p className="mt-3 text-xl font-semibold tracking-tight text-ink">“괜찮아, 언제든 쉬어도 돼.”</p>
+        <Reveal className="mt-16 grid gap-3 md:grid-cols-2">
+          <div className="surface-card p-8">
+            <p className="text-xs font-medium tracking-wide text-soft-blue">권장 연출</p>
+            <p className="mt-3 text-xl font-semibold tracking-tight text-heading">“괜찮아, 언제든 쉬어도 돼.”</p>
           </div>
-          <div className="bg-night-950 p-8">
-            <p className="text-xs font-medium tracking-wide text-mute-2">금지 연출</p>
-            <p className="mt-3 text-xl font-semibold tracking-tight text-mute line-through decoration-mute-2/60">
+          <div className="surface-card p-8">
+            <p className="text-xs font-medium tracking-wide text-faint">금지 연출</p>
+            <p className="mt-3 text-xl font-semibold tracking-tight text-muted line-through decoration-faint/60">
               “빨리 안 하면 사라져!”, “미션 실패!”
             </p>
           </div>
@@ -330,7 +330,7 @@ export default function Strategy() {
         <Reveal className="mt-16 max-w-3xl">
           <p className="t-eyebrow mb-4">설계 기준 · 11주차</p>
           <p className="t-lead">
-            4~7세도 혼자 쓸 수 있도록 <span className="text-ink">큰 버튼, 글 읽어주기, 실패해도 감점 없는 구조</span>를 기본
+            4~7세도 혼자 쓸 수 있도록 <span className="text-heading">큰 버튼, 글 읽어주기, 실패해도 감점 없는 구조</span>를 기본
             원칙으로 정했습니다.
           </p>
         </Reveal>
@@ -359,7 +359,7 @@ export default function Strategy() {
 
         <Reveal className="mb-6 flex items-center gap-3">
           <Badge>9주차 · MVP</Badge>
-          <span className="text-sm text-mute">기획 단계의 정보 구조</span>
+          <span className="text-sm text-muted">기획 단계의 정보 구조</span>
         </Reveal>
         <Reveal>
           <Figure
@@ -374,7 +374,7 @@ export default function Strategy() {
 
         <div className="mt-24">
           <Reveal className="mb-8">
-            <h3 className="t-h3 text-ink">9주차 IA 대비 수정 사항</h3>
+            <h3 className="t-h3">9주차 IA 대비 수정 사항</h3>
           </Reveal>
           <TableWrap caption="9주차 대비 10주차 IA 수정 사항">
             <thead>
@@ -389,7 +389,7 @@ export default function Strategy() {
                 <tr key={a}>
                   <td className="whitespace-nowrap">{a}</td>
                   <td>{b}</td>
-                  <td className="!text-ink-soft">{c}</td>
+                  <td className="!text-body">{c}</td>
                 </tr>
               ))}
             </tbody>
@@ -401,24 +401,24 @@ export default function Strategy() {
             <div className="mb-5 flex items-center gap-3">
               <Badge tone="accent">10주차 · 구현 기준</Badge>
             </div>
-            <h3 className="t-h3 text-ink">현재 정보 구조</h3>
+            <h3 className="t-h3">현재 정보 구조</h3>
             <p className="t-body mt-4">
-              첫 방문 시 모드 고르기(<span className="font-mono text-moon">#mode</span>) → 어린이 홈(
-              <span className="font-mono text-moon">#home</span>) 또는 성인 밤 공간(
-              <span className="font-mono text-moon">#a-home</span>). 상단 모드 버튼으로 언제든 전환할 수 있고, 외계인
-              만들기(<span className="font-mono text-moon">#create</span>)는 두 모드가 함께 씁니다.
+              첫 방문 시 모드 고르기(<span className="font-mono text-soft-blue">#mode</span>) → 어린이 홈(
+              <span className="font-mono text-soft-blue">#home</span>) 또는 성인 밤 공간(
+              <span className="font-mono text-soft-blue">#a-home</span>). 상단 모드 버튼으로 언제든 전환할 수 있고, 외계인
+              만들기(<span className="font-mono text-soft-blue">#create</span>)는 두 모드가 함께 씁니다.
             </p>
           </Reveal>
 
-          <Reveal className="mb-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+          <Reveal className="mb-12 grid gap-3 sm:grid-cols-3">
             {[
               ['1층 · 진입', '모드 고르기 (#mode) — 첫 방문 시 자동 표시, 상단 버튼으로 언제든 전환'],
               ['2층 · 메뉴', '어린이 7개 / 성인 6개 하단 메뉴'],
               ['3층 · 하위 화면', '밤 모험 → 그림자 변신 · 그림자 꾸미기 · 소리 탐험 / 잠자리 → 미션 · 자장가 · 꿈나라 이야기'],
             ].map(([a, b]) => (
-              <div key={a} className="bg-night-950 p-6">
-                <p className="text-xs font-medium tracking-wide text-moon">{a}</p>
-                <p className="mt-2 text-sm leading-relaxed text-mute">{b}</p>
+              <div key={a} className="surface-card p-6">
+                <p className="text-xs font-medium tracking-wide text-soft-blue">{a}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{b}</p>
               </div>
             ))}
           </Reveal>
@@ -435,10 +435,10 @@ export default function Strategy() {
           <div className="mt-16 grid gap-10 md:grid-cols-3">
             {IA_COMMON.map((c, i) => (
               <Reveal key={c.title} delay={i * 0.05} className="border-t border-line-strong pt-6">
-                <p className="font-semibold text-ink">{c.title}</p>
+                <p className="font-semibold text-heading">{c.title}</p>
                 <ul className="mt-4 space-y-2">
                   {c.items.map((it) => (
-                    <li key={it} className="text-sm leading-relaxed text-mute">
+                    <li key={it} className="text-sm leading-relaxed text-muted">
                       {it}
                     </li>
                   ))}
@@ -474,7 +474,7 @@ export default function Strategy() {
         </TableWrap>
         <div className="mt-20">
           <Reveal className="mb-8">
-            <h3 className="t-h3 text-ink">추진 일정</h3>
+            <h3 className="t-h3">추진 일정</h3>
           </Reveal>
           <TableWrap caption="추진 일정">
             <thead>

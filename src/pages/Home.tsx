@@ -1,17 +1,45 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Flashlight, MoonStar, Mouse, ShieldCheck } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Reveal, Section, SourceTag, Stat } from '../components/ui'
 import { CHAPTERS, SERVICE_URL, href } from '../lib/router'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
+function Dunes() {
+  // 달빛이 닿은 모래 언덕 — 세 겹의 부드러운 능선
+  return (
+    <svg aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38vh] min-h-[220px] w-full" viewBox="0 0 1440 400" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="dune-back" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style={{ stopColor: 'var(--color-soft-blue)', stopOpacity: 0.14 }} />
+          <stop offset="0.5" style={{ stopColor: 'var(--color-midnight)', stopOpacity: 0.9 }} />
+          <stop offset="1" style={{ stopColor: 'var(--color-deep)' }} />
+        </linearGradient>
+        <linearGradient id="dune-mid" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" style={{ stopColor: 'var(--color-card)' }} />
+          <stop offset="0.6" style={{ stopColor: 'var(--color-deep)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--color-deep)' }} />
+        </linearGradient>
+        <linearGradient id="dune-front" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style={{ stopColor: 'var(--color-deep)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--color-night)' }} />
+        </linearGradient>
+      </defs>
+      <path d="M0 210 C 220 150, 380 120, 560 165 S 900 250, 1080 175 S 1330 110, 1440 140 L1440 400 L0 400 Z" fill="url(#dune-back)" />
+      <path d="M0 290 C 180 240, 360 200, 600 250 S 980 330, 1200 255 S 1380 225, 1440 240 L1440 400 L0 400 Z" fill="url(#dune-mid)" />
+      <path d="M0 290 C 180 240, 360 200, 600 250 S 980 330, 1200 255 S 1380 225, 1440 240" fill="none" style={{ stroke: 'var(--color-soft-blue)', strokeOpacity: 0.28 }} strokeWidth="1.2" />
+      <path d="M0 350 C 260 310, 520 300, 760 335 S 1180 380, 1440 330 L1440 400 L0 400 Z" fill="url(#dune-front)" />
+    </svg>
+  )
+}
+
 function Hero() {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const moonY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '18%'])
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-12%'])
+  const moonY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '30%'])
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '-10%'])
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0])
 
   const enter = (d: number) => ({
@@ -21,70 +49,41 @@ function Hero() {
   })
 
   return (
-    <section
-      ref={ref}
-      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #0b1230 0%, #0a1129 45%, #070b1a 100%)' }}
-      aria-label="소개"
-    >
+    <section ref={ref} className="bg-hero relative flex min-h-[100svh] items-center overflow-hidden" aria-label="소개">
       <div className="sky-stars twinkle pointer-events-none absolute inset-0" aria-hidden />
-      {/* 떠오르는 달 */}
+
+      {/* 초승달 + 달빛 */}
       <motion.div
         aria-hidden
-        style={{
-          y: moonY,
-          WebkitMaskImage: 'linear-gradient(180deg, #000 30%, transparent 78%)',
-          maskImage: 'linear-gradient(180deg, #000 30%, transparent 78%)',
-        }}
-        className="pointer-events-none absolute left-1/2 top-[58%] h-[min(130vw,1100px)] w-[min(130vw,1100px)] -translate-x-1/2"
+        style={{ y: moonY }}
+        className="pointer-events-none absolute right-[-14%] top-[7%] w-[min(52vw,420px)] sm:right-[6%] md:right-[10%] md:top-[15%] md:w-[min(30vw,400px)]"
       >
-        {/* 달무리 */}
-        <div
-          className="absolute inset-0 rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle at 50% 34%, rgb(242 234 211 / 0.20) 0%, rgb(220 233 255 / 0.08) 30%, rgb(24 38 90 / 0) 58%)',
-          }}
-        />
-        {/* 달 */}
-        <div
-          className="absolute left-1/2 top-[12%] h-[min(48vw,420px)] w-[min(48vw,420px)] -translate-x-1/2 rounded-full"
-          style={{
-            background: 'radial-gradient(circle at 40% 32%, #fbf6e8 0%, #efe7d0 34%, #d4d7e3 70%, #aebbd9 100%)',
-            boxShadow: '0 0 90px 6px rgb(242 234 211 / 0.18), inset -24px -30px 60px rgb(120 138 184 / 0.35)',
-          }}
+        <div className="glow-moon absolute -inset-[45%]" />
+        <motion.div
+          className="moon-crescent relative aspect-square w-full"
+          initial={reduce ? false : { opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 0.92, scale: 1 }}
+          transition={{ duration: 1.6, ease }}
         />
       </motion.div>
-      {/* 지평선 */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[22%]"
-        style={{ background: 'linear-gradient(180deg, rgb(7 11 26 / 0) 0%, #070b1a 100%)' }}
-      />
 
-      <motion.div style={{ y: textY, opacity: fade }} className="container-x relative z-10 -mt-[18vh] text-center">
+      <Dunes />
+
+      <motion.div style={{ y: textY, opacity: fade }} className="container-wide relative z-10 pb-[18vh] pt-28">
         <motion.p className="t-eyebrow" {...enter(0.1)}>
           UX/UI 2 · 기획 포트폴리오
         </motion.p>
-        <motion.h1 className="t-display mt-6 text-ink" {...enter(0.2)}>
+        <motion.h1 className="t-display mt-6" {...enter(0.2)}>
           아비터
         </motion.h1>
-        <motion.p className="mt-5 text-[clamp(1.15rem,2.2vw,1.6rem)] font-medium tracking-[-0.02em] text-ink-soft" {...enter(0.32)}>
+        <motion.p className="mt-5 text-[clamp(1.2rem,2.4vw,1.75rem)] font-semibold tracking-[-0.025em] text-soft-blue" {...enter(0.32)}>
           밤을 함께 건너는 외계인 친구
         </motion.p>
-        <motion.div className="mt-10 flex flex-wrap items-center justify-center gap-3" {...enter(0.46)}>
-          <a
-            href={href('overview')}
-            className="inline-flex items-center gap-1.5 rounded-full bg-ink px-6 py-3 text-[0.95rem] font-semibold text-night-950 transition-opacity hover:opacity-85"
-          >
+        <motion.div className="mt-10 flex flex-wrap items-center gap-3" {...enter(0.46)}>
+          <a href={href('overview')} className="btn btn-primary">
             기획 살펴보기 <ArrowRight className="h-4 w-4" aria-hidden />
           </a>
-          <a
-            href={SERVICE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full px-6 py-3 text-[0.95rem] font-medium text-moon transition-colors hover:text-ink"
-          >
+          <a href={SERVICE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
             실제 서비스 열기 <ArrowUpRight className="h-4 w-4" aria-hidden />
           </a>
         </motion.div>
@@ -96,14 +95,14 @@ function Hero() {
           e.preventDefault()
           document.getElementById('intro')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
         }}
-        className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-xs text-mute-2 transition-colors hover:text-ink"
+        className="absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 text-xs text-muted transition-colors hover:text-heading"
         initial={reduce ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2, duration: 1 }}
         aria-label="아래로 스크롤"
       >
+        <Mouse className="h-5 w-5" strokeWidth={1.5} aria-hidden />
         <span>Scroll</span>
-        <ChevronDown className="h-4 w-4" aria-hidden />
       </motion.a>
     </section>
   )
@@ -111,14 +110,17 @@ function Hero() {
 
 const CORES = [
   {
+    icon: Flashlight,
     k: '무서움을 ‘정체 찾기 놀이’로',
     d: '벽의 그림자를 비추면 귀여운 동물로 변하고, 밤의 소리를 맞히며 어둠의 정체를 직접 확인합니다.',
   },
   {
+    icon: MoonStar,
     k: '잠자리를 ‘미션 루틴’으로',
     d: '양치 · 잠옷 · 인사 · 기분 이야기 · 자장가 5개 미션이 매일 밤 같은 순서의 잠들기 습관을 만듭니다.',
   },
   {
+    icon: ShieldCheck,
     k: '개인정보 0, 운영비 0',
     d: '회원가입 · 위치 · 서버 저장 없이 기기에만 기록하고, 광고 · 결제가 없어 보호자가 안심하고 맡길 수 있습니다.',
   },
@@ -143,10 +145,10 @@ export default function Home() {
       <Section id="intro" tone="night" className="!pt-16 md:!pt-24">
         <Reveal className="mx-auto max-w-4xl text-center">
           <p className="t-eyebrow">Core</p>
-          <h2 className="mt-6 text-[clamp(2.2rem,5.6vw,4.6rem)] font-bold leading-[1.12] tracking-[-0.045em] text-ink">
+          <h2 className="mt-6 text-[clamp(2.2rem,5.6vw,4.6rem)] font-bold leading-[1.12] tracking-[-0.045em] text-title">
             무서운 밤을 놀이로,
             <br />
-            <span className="text-ivory">걱정 많은 밤을 쉼으로.</span>
+            <span className="text-soft-blue">걱정 많은 밤을 쉼으로.</span>
           </h2>
           <p className="t-lead mx-auto mt-10 max-w-2xl">
             아비터는 아이가 잠들기 전 10분을 외계인 친구와의 놀이 루틴으로 바꾸고, 아이가 잠든 뒤에는 같은 친구가
@@ -162,14 +164,22 @@ export default function Home() {
       <Section tone="deep">
         <Reveal className="mb-16 max-w-2xl md:mb-24">
           <p className="t-eyebrow mb-5">Three Cores</p>
-          <h2 className="t-h2 text-ink">세 가지로 정리한 아비터의 핵심.</h2>
+          <h2 className="t-h2">세 가지로 정리한 아비터의 핵심.</h2>
         </Reveal>
-        <ol className="divide-y divide-line border-y border-line">
+        <ol className="grid gap-5 md:grid-cols-3">
           {CORES.map((c, i) => (
-            <Reveal as="li" key={c.k} delay={i * 0.06} className="grid gap-4 py-10 md:grid-cols-[120px_1fr_1.2fr] md:gap-10 md:py-14">
-              <span className="font-mono text-sm text-mute-2">0{i + 1}</span>
-              <h3 className="t-h3 text-ink">{c.k}</h3>
-              <p className="t-body">{c.d}</p>
+            <Reveal
+              as="li"
+              key={c.k}
+              delay={i * 0.06}
+              className="surface-glass flex flex-col p-8 transition-colors duration-500 hover:bg-hover md:p-9"
+            >
+              <span className="icon-orb">
+                <c.icon className="h-5 w-5" strokeWidth={1.7} aria-hidden />
+              </span>
+              <p className="mt-8 font-mono text-xs text-faint">0{i + 1}</p>
+              <h3 className="t-h3 mt-2">{c.k}</h3>
+              <p className="mt-4 text-[0.98rem] leading-relaxed text-muted">{c.d}</p>
             </Reveal>
           ))}
         </ol>
@@ -179,12 +189,12 @@ export default function Home() {
       <Section tone="night">
         <Reveal className="mx-auto mb-16 max-w-3xl text-center md:mb-24">
           <p className="t-eyebrow mb-5">One Friend, Two Nights</p>
-          <h2 className="t-h2 text-ink">한 캐릭터, 두 분위기.</h2>
+          <h2 className="t-h2">한 캐릭터, 두 분위기.</h2>
           <p className="t-lead mt-6">
             처음 접속하면 모드를 고릅니다. 같은 외계인 친구가 아이에게는 놀이 공간을, 어른에게는 조용한 쉼터를 엽니다.
           </p>
         </Reveal>
-        <div className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {[
             {
               mode: 'KIDS MODE',
@@ -203,18 +213,18 @@ export default function Home() {
               colors: ['#06070F', '#6B45F0', '#9D7BFF', '#7FE6D3', '#ECEBFF'],
             },
           ].map((m, i) => (
-            <Reveal key={m.mode} delay={i * 0.08} className="flex flex-col bg-night-900 p-8 md:p-12">
-              <p className="font-mono text-xs tracking-[0.2em] text-mute-2">{m.mode}</p>
-              <h3 className="mt-4 text-3xl font-bold tracking-[-0.035em] text-ink md:text-4xl">{m.name}</h3>
-              <p className="mt-2 text-mute">{m.sub}</p>
+            <Reveal key={m.mode} delay={i * 0.08} className="surface-card flex flex-col p-8 md:p-12">
+              <p className="font-mono text-xs tracking-[0.2em] text-faint">{m.mode}</p>
+              <h3 className="mt-4 text-3xl font-bold tracking-[-0.035em] text-heading md:text-4xl">{m.name}</h3>
+              <p className="mt-2 text-muted">{m.sub}</p>
               <div className="mt-10 flex items-baseline gap-2">
-                <span className="text-6xl font-semibold tracking-[-0.04em] text-ink">{m.count}</span>
-                <span className="text-mute">개 메뉴</span>
+                <span className="text-6xl font-semibold tracking-[-0.04em] text-title">{m.count}</span>
+                <span className="text-muted">개 메뉴</span>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-mute">{m.menus}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{m.menus}</p>
               <div className="mt-auto flex gap-2 pt-10" aria-label={`${m.name} 컬러 팔레트`}>
                 {m.colors.map((c) => (
-                  <span key={c} title={c} className="h-6 w-6 rounded-full border border-white/10" style={{ background: c }} />
+                  <span key={c} title={c} className="h-6 w-6 rounded-full border border-line-strong" style={{ background: c }} />
                 ))}
               </div>
             </Reveal>
@@ -227,7 +237,7 @@ export default function Home() {
       <Section tone="slate">
         <Reveal className="mb-14 max-w-2xl md:mb-20">
           <p className="t-eyebrow mb-5">Built</p>
-          <h2 className="t-h2 text-ink">기획서에서 실제로 동작하는 서비스까지.</h2>
+          <h2 className="t-h2">기획서에서 실제로 동작하는 서비스까지.</h2>
         </Reveal>
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4">
           <Reveal>
@@ -252,24 +262,28 @@ export default function Home() {
       <Section tone="night">
         <Reveal className="mb-16 max-w-2xl md:mb-20">
           <p className="t-eyebrow mb-5">Evolution</p>
-          <h2 className="t-h2 text-ink">관측에서 창작으로, 그리고 가족의 밤으로.</h2>
+          <h2 className="t-h2">관측에서 창작으로, 그리고 가족의 밤으로.</h2>
           <p className="t-lead mt-6">설문과 구현 과정의 발견을 따라 기획의 중심이 두 번 이동했습니다.</p>
         </Reveal>
-        <div className="grid gap-10 md:grid-cols-3 md:gap-0">
+        <ol className="relative grid gap-10 border-l border-line-strong pl-8 md:grid-cols-3 md:gap-0 md:border-l-0 md:pl-0">
+          <span aria-hidden className="absolute left-0 right-0 top-[5px] hidden h-px bg-line-strong md:block" />
           {STAGES.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.08} className="relative md:pr-10">
-              <div className="mb-6 flex items-center gap-3">
-                <span className={`h-2.5 w-2.5 rounded-full ${i === 2 ? 'bg-lavender' : 'bg-mute-2'}`} />
-                <span className="h-px flex-1 bg-line-strong" />
-              </div>
-              <p className="text-xs font-medium tracking-wide text-mute-2">{s.tag}</p>
-              <h3 className="mt-2 text-2xl font-semibold tracking-tight text-ink">{s.title}</h3>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-mute">{s.d}</p>
+            <Reveal as="li" key={s.title} delay={i * 0.08} className="relative md:pr-10">
+              <span
+                aria-hidden
+                className={`absolute -left-[37px] top-0 h-[11px] w-[11px] rounded-full ring-4 ring-soft-blue/10 md:static md:mb-7 md:block ${
+                  i === 2 ? 'bg-lavender' : 'bg-soft-blue'
+                }`}
+              />
+              <p className="font-mono text-xs text-soft-blue">0{i + 1}</p>
+              <p className="mt-2 text-xs font-medium tracking-wide text-faint">{s.tag}</p>
+              <h3 className="mt-2 text-2xl font-semibold tracking-tight text-heading">{s.title}</h3>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{s.d}</p>
             </Reveal>
           ))}
-        </div>
+        </ol>
         <Reveal className="mt-14">
-          <a href={href('research')} className="group inline-flex items-center gap-1.5 text-moon transition-colors hover:text-ink">
+          <a href={href('research')} className="link group inline-flex items-center gap-1.5">
             리서치와 피벗 과정 보기
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
           </a>
@@ -280,22 +294,22 @@ export default function Home() {
       <Section tone="deep" wide>
         <Reveal className="mb-12 md:mb-16">
           <p className="t-eyebrow mb-5">Chapters</p>
-          <h2 className="t-h2 text-ink">기획서를 여섯 장으로 읽기.</h2>
+          <h2 className="t-h2">기획서를 여섯 장으로 읽기.</h2>
         </Reveal>
         <ul className="border-t border-line">
           {CHAPTERS.map((c, i) => (
             <Reveal as="li" key={c.id} delay={i * 0.04}>
               <a
                 href={href(c.id)}
-                className="group grid grid-cols-[48px_1fr_auto] items-center gap-4 border-b border-line py-8 transition-colors duration-500 hover:bg-white/[0.015] md:grid-cols-[80px_1fr_1.3fr_auto] md:gap-8 md:py-10"
+                className="group grid grid-cols-[48px_1fr_auto] items-center gap-4 border-b border-divider px-2 py-8 transition-colors duration-500 hover:bg-hover md:grid-cols-[80px_1fr_1.3fr_auto] md:gap-8 md:py-10"
               >
-                <span className="font-mono text-sm text-mute-2">{c.no}</span>
-                <span className="text-[clamp(1.4rem,2.6vw,2.1rem)] font-semibold tracking-[-0.03em] text-ink transition-colors duration-300 group-hover:text-ivory">
+                <span className="font-mono text-sm text-faint">{c.no}</span>
+                <span className="text-[clamp(1.4rem,2.6vw,2.1rem)] font-semibold tracking-[-0.03em] text-heading transition-colors duration-300 group-hover:text-soft-blue">
                   {c.title}
                 </span>
-                <span className="hidden text-[0.95rem] leading-relaxed text-mute md:block">{c.summary}</span>
+                <span className="hidden text-[0.95rem] leading-relaxed text-muted md:block">{c.summary}</span>
                 <ArrowRight
-                  className="h-5 w-5 text-mute-2 transition-all duration-300 group-hover:translate-x-1 group-hover:text-ink"
+                  className="h-5 w-5 text-faint transition-all duration-300 group-hover:translate-x-1 group-hover:text-heading"
                   aria-hidden
                 />
               </a>
@@ -305,27 +319,26 @@ export default function Home() {
       </Section>
 
       {/* CTA */}
-      <section className="relative overflow-hidden bg-night-900 py-28 md:py-40">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{ background: 'radial-gradient(50% 70% at 50% 100%, rgb(24 38 90 / 0.9), transparent 70%)' }}
-        />
-        <Reveal className="container-x relative text-center">
-          <p className="text-[clamp(1.6rem,3.4vw,2.6rem)] font-semibold leading-snug tracking-[-0.035em] text-ink">
-            “어두운 곳이 무서울 땐,
-            <br />
-            나만의 우주 친구와 함께 탐험해 보자.”
-          </p>
-          <p className="t-caption mt-6">아비터 핵심 메시지 · 6주차 · 11주차 기획서</p>
-          <a
-            href={SERVICE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-12 inline-flex items-center gap-1.5 rounded-full bg-ink px-7 py-3.5 font-semibold text-night-950 transition-opacity hover:opacity-85"
-          >
-            아비터 서비스 열기 <ArrowUpRight className="h-4 w-4" aria-hidden />
-          </a>
+      <section className="bg-band-up py-24 md:py-32">
+        <Reveal className="container-wide">
+          <div className="surface-glass relative overflow-hidden px-8 py-16 text-center md:px-16 md:py-24">
+            <div aria-hidden className="glow-moon pointer-events-none absolute -bottom-1/2 left-1/2 h-[140%] w-[80%] -translate-x-1/2" />
+            <div aria-hidden className="glow-lavender pointer-events-none absolute -right-[10%] -top-1/2 h-full w-1/2" />
+            <div className="relative">
+              <span className="icon-orb">
+                <MoonStar className="h-5 w-5" strokeWidth={1.7} aria-hidden />
+              </span>
+              <p className="mt-8 text-[clamp(1.5rem,3.2vw,2.4rem)] font-semibold leading-snug tracking-[-0.035em] text-heading">
+                “어두운 곳이 무서울 땐,
+                <br />
+                나만의 <span className="text-soft-blue">우주 친구</span>와 함께 탐험해 보자.”
+              </p>
+              <p className="t-caption mt-6">아비터 핵심 메시지 · 6주차 · 11주차 기획서</p>
+              <a href={SERVICE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-10">
+                아비터 서비스 열기 <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </a>
+            </div>
+          </div>
         </Reveal>
       </section>
     </>

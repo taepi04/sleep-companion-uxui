@@ -30,9 +30,9 @@ export function Figure({
   const [open, setOpen] = useState(false)
   const frameCls =
     frame === 'light'
-      ? 'bg-[#f3f3f6] p-3 md:p-5'
+      ? 'bg-paper p-3 md:p-5'
       : frame === 'dark'
-        ? 'bg-slate-800/60 p-3 md:p-5 border border-line'
+        ? 'surface-card p-3 md:p-5'
         : ''
   return (
     <figure className={className}>
@@ -53,7 +53,7 @@ export function Figure({
           className={`h-auto w-full rounded-lg ${imgClassName}`}
         />
         {zoomable && (
-          <span className="pointer-events-none absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-night-950/70 text-ink opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+          <span className="pointer-events-none absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-line-strong bg-overlay text-soft-blue opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
             <Maximize2 className="h-4 w-4" aria-hidden />
           </span>
         )}
@@ -87,7 +87,7 @@ function Lightbox({ open, onClose, src, alt }: { open: boolean; onClose: () => v
           role="dialog"
           aria-modal="true"
           aria-label={alt}
-          className="fixed inset-0 z-[100] overflow-auto bg-night-950/95 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] overflow-auto bg-overlay backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -98,7 +98,7 @@ function Lightbox({ open, onClose, src, alt }: { open: boolean; onClose: () => v
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="fixed right-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-ink transition-colors hover:bg-white/20"
+            className="btn-icon fixed right-5 top-5 z-10"
             aria-label="닫기"
           >
             <X className="h-5 w-5" aria-hidden />

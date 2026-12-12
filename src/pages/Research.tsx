@@ -304,9 +304,9 @@ function RatingBars({ item }: { item: Rating }) {
       <div className="flex h-24 items-end gap-2" role="img" aria-label={`1점부터 5점까지 응답 수: ${item.dist.join(', ')}명, 평균 ${item.avg}점`}>
         {item.dist.map((n, i) => (
           <div key={i} className="flex flex-1 flex-col items-center gap-1.5">
-            <span className="text-[0.7rem] text-mute-2">{n}</span>
+            <span className="text-[0.7rem] text-faint">{n}</span>
             <motion.div
-              className={`w-full rounded-t-md ${i === 4 ? 'bg-moon/70' : 'bg-white/15'}`}
+              className={`w-full rounded-t-md ${i === 4 ? 'bg-soft-blue/70' : 'bg-elevated'}`}
               initial={{ height: 0 }}
               whileInView={{ height: `${Math.max((n / max) * 64, n ? 4 : 1)}px` }}
               viewport={{ once: true }}
@@ -315,7 +315,7 @@ function RatingBars({ item }: { item: Rating }) {
           </div>
         ))}
       </div>
-      <div className="mt-2 flex justify-between border-t border-line pt-2 text-[0.7rem] text-mute-2">
+      <div className="mt-2 flex justify-between border-t border-line pt-2 text-[0.7rem] text-faint">
         <span>1 · {item.low}</span>
         <span>5 · {item.high}</span>
       </div>
@@ -332,14 +332,14 @@ function ChoiceBars({ item }: { item: Choice }) {
         return (
           <li key={o.label}>
             <div className="mb-1.5 flex justify-between gap-4 text-sm">
-              <span className={o.n ? 'text-ink-soft' : 'text-mute-2'}>{o.label}</span>
-              <span className="shrink-0 tabular-nums text-mute">
+              <span className={o.n ? 'text-body' : 'text-faint'}>{o.label}</span>
+              <span className="shrink-0 tabular-nums text-muted">
                 {o.n}명 · {pct}%
               </span>
             </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+            <div className="h-1.5 overflow-hidden rounded-full bg-elevated">
               <motion.div
-                className="h-full rounded-full bg-moon/70"
+                className="h-full rounded-full bg-soft-blue/70"
                 initial={{ width: 0 }}
                 whileInView={{ width: `${pct}%` }}
                 viewport={{ once: true }}
@@ -365,13 +365,13 @@ function FgiItem({ item }: { item: (typeof FGI)[number] }) {
         aria-controls={id}
         className="group grid w-full grid-cols-[48px_1fr_auto] items-start gap-4 py-7 text-left md:grid-cols-[72px_1fr_auto]"
       >
-        <span className="pt-1 font-mono text-xs text-mute-2">{item.q}</span>
+        <span className="pt-1 font-mono text-xs text-faint">{item.q}</span>
         <span>
-          <span className="block text-lg font-semibold tracking-tight text-ink md:text-xl">{item.title}</span>
-          <span className="mt-2 block text-[0.95rem] leading-relaxed text-mute">{item.summary}</span>
+          <span className="block text-lg font-semibold tracking-tight text-heading md:text-xl">{item.title}</span>
+          <span className="mt-2 block text-[0.95rem] leading-relaxed text-muted">{item.summary}</span>
         </span>
         <Plus
-          className={`mt-1.5 h-5 w-5 text-mute-2 transition-transform duration-500 group-hover:text-ink ${open ? 'rotate-45' : ''}`}
+          className={`mt-1.5 h-5 w-5 text-faint transition-transform duration-500 group-hover:text-heading ${open ? 'rotate-45' : ''}`}
           aria-hidden
         />
       </button>
@@ -387,8 +387,8 @@ function FgiItem({ item }: { item: (typeof FGI)[number] }) {
           >
             <div className="grid gap-6 pb-9 md:grid-cols-2 md:pl-[88px]">
               {item.quotes.map(([p, t]) => (
-                <blockquote key={p} className="border-l border-moon/40 pl-5 text-[0.95rem] leading-relaxed text-ink-soft">
-                  “{t}”<footer className="mt-2 text-xs text-mute-2">참여자 {p}</footer>
+                <blockquote key={p} className="border-l border-soft-blue/40 pl-5 text-[0.95rem] leading-relaxed text-body">
+                  “{t}”<footer className="mt-2 text-xs text-faint">참여자 {p}</footer>
                 </blockquote>
               ))}
             </div>
@@ -419,12 +419,12 @@ export default function Research() {
           lead="UFO · 이상 현상을 실시간 GIS 지도로 제보 · 추적하는 초기 아비터 컨셉의 매력도, 핵심 기능의 유용성, 신뢰성 정책, 디자인 가이드를 검증했습니다."
           source="5주차 기획 설문조사 · FGI 인터뷰 결과"
         />
-        <Reveal className="mb-16 flex flex-wrap gap-x-10 gap-y-3 text-sm text-mute">
+        <Reveal className="mb-16 flex flex-wrap gap-x-10 gap-y-3 text-sm text-muted">
           <span>
-            <span className="text-mute-2">방법</span> · Google 설문지 (설문 15문항 · FGI 10문항)
+            <span className="text-faint">방법</span> · Google 설문지 (설문 15문항 · FGI 10문항)
           </span>
           <span>
-            <span className="text-mute-2">응답</span> · 설문 10명 · FGI 9명
+            <span className="text-faint">응답</span> · 설문 10명 · FGI 9명
           </span>
         </Reveal>
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4">
@@ -446,18 +446,18 @@ export default function Research() {
           {GROUPS.map((g) => (
             <div key={g.name}>
               <Reveal>
-                <h3 className="mb-8 border-b border-line-strong pb-4 text-sm font-semibold tracking-wide text-ink-soft">{g.name}</h3>
+                <h3 className="mb-8 border-b border-line-strong pb-4 text-sm font-semibold tracking-wide text-body">{g.name}</h3>
               </Reveal>
               <div className="grid gap-x-14 gap-y-12 md:grid-cols-2">
                 {g.items.map((it) => (
                   <Reveal key={it.q}>
                     <div className="mb-5 flex items-start justify-between gap-4">
-                      <p className="text-[1.02rem] font-medium leading-snug text-ink">
-                        <span className="mr-2 font-mono text-xs text-mute-2">{it.q}</span>
+                      <p className="text-[1.02rem] font-medium leading-snug text-heading">
+                        <span className="mr-2 font-mono text-xs text-faint">{it.q}</span>
                         {it.title}
                       </p>
                       {it.kind === 'rating' && (
-                        <span className="shrink-0 text-2xl font-semibold tracking-tight text-ivory">{it.avg}</span>
+                        <span className="shrink-0 text-2xl font-semibold tracking-tight text-soft-blue">{it.avg}</span>
                       )}
                     </div>
                     {it.kind === 'rating' ? <RatingBars item={it} /> : <ChoiceBars item={it} />}
@@ -470,22 +470,22 @@ export default function Research() {
 
         <div className="mt-24">
           <Reveal>
-            <h3 className="mb-8 border-b border-line-strong pb-4 text-sm font-semibold tracking-wide text-ink-soft">
+            <h3 className="mb-8 border-b border-line-strong pb-4 text-sm font-semibold tracking-wide text-body">
               Q15 · 서비스 완성도를 높이기 위한 자유 의견
             </h3>
           </Reveal>
           <div className="grid gap-10 md:grid-cols-2">
             <Reveal>
-              <p className="text-[clamp(1.3rem,2.4vw,1.8rem)] font-semibold leading-snug tracking-[-0.03em] text-ivory">
+              <p className="text-[clamp(1.3rem,2.4vw,1.8rem)] font-semibold leading-snug tracking-[-0.03em] text-soft-blue">
                 “외계인 꾸미기가 있으면 좋겠어요.”
               </p>
-              <p className="mt-3 text-sm text-mute-2">응답 1</p>
+              <p className="mt-3 text-sm text-faint">응답 1</p>
             </Reveal>
             <Reveal delay={0.06}>
-              <p className="text-[clamp(1.3rem,2.4vw,1.8rem)] font-semibold leading-snug tracking-[-0.03em] text-ivory">
+              <p className="text-[clamp(1.3rem,2.4vw,1.8rem)] font-semibold leading-snug tracking-[-0.03em] text-soft-blue">
                 “외계인이나 UFO의 확실한 그래픽이 있다면 더 재미를 느낄 거 같음.”
               </p>
-              <p className="mt-3 text-sm text-mute-2">응답 4</p>
+              <p className="mt-3 text-sm text-faint">응답 4</p>
             </Reveal>
           </div>
           <Reveal className="mt-10">
@@ -545,7 +545,7 @@ export default function Research() {
                 <td className="whitespace-nowrap">{k}</td>
                 <td>{a}</td>
                 <td>{b}</td>
-                <td className="!text-ink-soft">{c}</td>
+                <td className="!text-body">{c}</td>
               </tr>
             ))}
           </tbody>
@@ -554,7 +554,7 @@ export default function Research() {
         <div className="mt-24 grid gap-14 md:grid-cols-2">
           <Reveal>
             <p className="t-eyebrow mb-4">1차 수정 · 6주차</p>
-            <h3 className="t-h3 text-ink">폐기가 아닌 재해석</h3>
+            <h3 className="t-h3">폐기가 아닌 재해석</h3>
             <p className="t-body mt-4">
               SF 탐사라는 아비터의 정체성을 어린이 눈높이에 맞게 재해석했습니다.
             </p>
@@ -565,15 +565,15 @@ export default function Research() {
                 ['주야간 모드', '밤 친구 모드와 밝은 꾸미기 모드'],
               ].map(([a, b]) => (
                 <li key={a} className="grid grid-cols-[110px_1fr] gap-4 border-t border-line pt-4 text-[0.95rem]">
-                  <span className="text-mute-2">기존의 {a}</span>
-                  <span className="text-ink-soft">→ {b}</span>
+                  <span className="text-faint">기존의 {a}</span>
+                  <span className="text-body">→ {b}</span>
                 </li>
               ))}
             </ul>
           </Reveal>
           <Reveal delay={0.08}>
             <p className="t-eyebrow mb-4">2차 수정 · 구현 단계</p>
-            <h3 className="t-h3 text-ink">밤은 어린이만의 문제가 아니다</h3>
+            <h3 className="t-h3">밤은 어린이만의 문제가 아니다</h3>
             <p className="t-body mt-4">
               실제 웹으로 만들면서, 잠들기 전 불안과 생각이 많은 성인도 같은 외계인 친구와 함께 쉴 수 있도록 성인
               모드(Midnight Sanctuary)를 추가해 어린이와 어른이 함께 쓰는 밤의 힐링 서비스로 넓혔습니다.
@@ -592,16 +592,16 @@ export default function Research() {
             <Reveal as="li" key={t.w} delay={Math.min(i * 0.03, 0.2)} className="relative pb-12 last:pb-0">
               <span
                 className={`absolute -left-[37px] top-1.5 h-2.5 w-2.5 rounded-full md:-left-[53px] ${
-                  i >= 8 ? 'bg-lavender' : 'bg-mute-2'
+                  i >= 8 ? 'bg-lavender' : 'bg-faint'
                 }`}
                 aria-hidden
               />
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span className="font-mono text-xs text-mute-2">{t.w}</span>
+                <span className="font-mono text-xs text-faint">{t.w}</span>
                 {t.date && <Badge>{t.date}</Badge>}
               </div>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight text-ink">{t.title}</h3>
-              <p className="mt-1.5 text-[0.95rem] text-mute">{t.d}</p>
+              <h3 className="mt-2 text-xl font-semibold tracking-tight text-heading">{t.title}</h3>
+              <p className="mt-1.5 text-[0.95rem] text-muted">{t.d}</p>
             </Reveal>
           ))}
         </ol>

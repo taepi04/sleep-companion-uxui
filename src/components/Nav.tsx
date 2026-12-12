@@ -1,12 +1,15 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, Moon, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { CHAPTERS, SERVICE_URL, href, type RouteId } from '../lib/router'
 
 export function Logo({ className = '' }: { className?: string }) {
   return (
-    <span className={`text-[0.95rem] font-bold tracking-[0.28em] ${className}`}>
-      ABIT<span className="text-lavender">ER</span>
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <Moon className="h-[18px] w-[18px] text-moonlight" strokeWidth={1.8} aria-hidden />
+      <span className="text-[0.95rem] font-bold tracking-[0.28em] text-title">
+        ABIT<span className="text-lavender">ER</span>
+      </span>
     </span>
   )
 }
@@ -36,11 +39,11 @@ export function Nav({ route }: { route: RouteId }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
-        solid ? 'border-b border-line bg-night-950/75 backdrop-blur-xl backdrop-saturate-150' : 'border-b border-transparent'
+        solid ? 'border-b border-line bg-overlay backdrop-blur-xl backdrop-saturate-150' : 'border-b border-transparent bg-transparent'
       }`}
     >
       <nav className="container-wide flex h-14 items-center justify-between md:h-16" aria-label="주요 메뉴">
-        <a href={href('home')} className="text-ink" aria-label="아비터 홈">
+        <a href={href('home')} className="text-heading" aria-label="아비터 홈">
           <Logo />
         </a>
 
@@ -52,8 +55,8 @@ export function Nav({ route }: { route: RouteId }) {
                 <a
                   href={href(c.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`rounded-full px-3.5 py-2 text-[0.84rem] transition-colors duration-300 ${
-                    active ? 'text-ink' : 'text-mute hover:text-ink'
+                  className={`rounded-full px-3.5 py-2 text-[0.84rem] transition-[color,background-color] duration-300 ${
+                    active ? 'bg-hover text-title' : 'text-muted hover:bg-hover hover:text-heading'
                   }`}
                 >
                   {c.title}
@@ -68,13 +71,13 @@ export function Nav({ route }: { route: RouteId }) {
             href={SERVICE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-1 rounded-full bg-ink px-4 py-1.5 text-[0.8rem] font-semibold text-night-950 transition-opacity hover:opacity-85 sm:inline-flex"
+            className="btn btn-primary btn-sm hidden sm:inline-flex"
           >
             서비스 열기 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
           </a>
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-full text-ink lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-heading transition-colors hover:bg-hover lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -89,7 +92,7 @@ export function Nav({ route }: { route: RouteId }) {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-line bg-night-950 lg:hidden"
+            className="h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-line bg-night lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -108,8 +111,8 @@ export function Nav({ route }: { route: RouteId }) {
                     aria-current={route === c.id ? 'page' : undefined}
                     className="flex items-baseline gap-4 border-b border-line py-5"
                   >
-                    <span className="font-mono text-xs text-mute-2">{c.no}</span>
-                    <span className={`text-2xl font-semibold tracking-tight ${route === c.id ? 'text-lavender' : 'text-ink'}`}>
+                    <span className="font-mono text-xs text-faint">{c.no}</span>
+                    <span className={`text-2xl font-semibold tracking-tight ${route === c.id ? 'text-soft-blue' : 'text-heading'}`}>
                       {c.title}
                     </span>
                   </a>
@@ -120,7 +123,7 @@ export function Nav({ route }: { route: RouteId }) {
                   href={SERVICE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-night-950"
+                  className="btn btn-primary"
                 >
                   실제 서비스 열기 <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </a>

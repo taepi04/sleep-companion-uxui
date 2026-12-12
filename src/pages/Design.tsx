@@ -21,13 +21,13 @@ type Sw = { hex: string; name?: string }
 function Swatches({ label, items }: { label: string; items: Sw[] }) {
   return (
     <div>
-      <p className="mb-3 text-xs font-medium tracking-wide text-mute-2">{label}</p>
+      <p className="mb-3 text-xs font-medium tracking-wide text-faint">{label}</p>
       <div className="flex flex-wrap gap-4">
         {items.map((s) => (
           <div key={s.hex} className="w-[88px]">
-            <div className="h-14 rounded-xl border border-white/10" style={{ background: s.hex }} aria-hidden />
-            <p className="mt-2 font-mono text-[0.72rem] uppercase text-ink-soft">{s.hex}</p>
-            {s.name && <p className="text-[0.72rem] leading-snug text-mute-2">{s.name}</p>}
+            <div className="h-14 rounded-xl border border-line-strong" style={{ background: s.hex }} aria-hidden />
+            <p className="mt-2 font-mono text-[0.72rem] uppercase text-body">{s.hex}</p>
+            {s.name && <p className="text-[0.72rem] leading-snug text-faint">{s.name}</p>}
           </div>
         ))}
       </div>
@@ -76,7 +76,7 @@ function WireframeGallery() {
   const group = WF_GROUPS.find((g) => g.id === tab)!
   return (
     <div>
-      <div role="tablist" aria-label="와이어프레임 분류" className="mb-12 inline-flex rounded-full border border-line-strong p-1">
+      <div role="tablist" aria-label="와이어프레임 분류" className="mb-12 flex flex-wrap gap-2">
         {WF_GROUPS.map((g) => (
           <button
             key={g.id}
@@ -86,9 +86,7 @@ function WireframeGallery() {
             aria-selected={tab === g.id}
             aria-controls="wf-panel"
             onClick={() => setTab(g.id)}
-            className={`rounded-full px-4 py-2 text-sm transition-colors duration-300 md:px-5 ${
-              tab === g.id ? 'bg-ink font-semibold text-night-950' : 'text-mute hover:text-ink'
-            }`}
+            className="chip !px-5 !py-2 !text-sm"
           >
             {g.label}
             <span className="ml-1.5 text-xs opacity-60">{g.items.length}</span>
@@ -117,9 +115,9 @@ function WireframeGallery() {
                 frame="none"
                 imgClassName="!rounded-[20px]"
               />
-              <p className="mt-4 font-semibold tracking-tight text-ink">{w.name}</p>
-              <p className="mt-0.5 font-mono text-xs text-moon">{w.hash}</p>
-              <p className="mt-1.5 text-sm leading-snug text-mute">{w.d}</p>
+              <p className="mt-4 font-semibold tracking-tight text-heading">{w.name}</p>
+              <p className="mt-0.5 font-mono text-xs text-soft-blue">{w.hash}</p>
+              <p className="mt-1.5 text-sm leading-snug text-muted">{w.d}</p>
             </div>
           ))}
         </motion.div>
@@ -162,17 +160,17 @@ export default function Design() {
           source="3주차 테마 및 디자인 시스템 설정서 · 1장"
         />
         <Reveal>
-          <p className="mb-6 text-xs font-medium tracking-wide text-mute-2">핵심 정서</p>
+          <p className="mb-6 text-xs font-medium tracking-wide text-faint">핵심 정서</p>
           <div className="flex flex-wrap gap-x-8 gap-y-4">
             {MOODS.map((m) => (
-              <span key={m} className="text-[clamp(1.5rem,3vw,2.4rem)] font-semibold tracking-[-0.035em] text-ivory">
+              <span key={m} className="text-[clamp(1.5rem,3vw,2.4rem)] font-semibold tracking-[-0.035em] text-soft-blue">
                 {m}
               </span>
             ))}
           </div>
         </Reveal>
         <Reveal className="mt-16 max-w-3xl border-t border-line pt-8">
-          <p className="text-xs font-medium tracking-wide text-mute-2">참고 방향</p>
+          <p className="text-xs font-medium tracking-wide text-faint">참고 방향</p>
           <p className="t-lead mt-3">
             고품질 어린이 그림책 + 부드러운 3D 장난감 + 별빛이 흐르는 판타지 우주 + 현대적인 게임 UI.
           </p>
@@ -218,7 +216,7 @@ export default function Design() {
             <div className="mb-6 flex items-center gap-3">
               <Badge>4 · 6주차 · 기획 단계</Badge>
             </div>
-            <h3 className="t-h3 text-ink">밤 친구 모드</h3>
+            <h3 className="t-h3">밤 친구 모드</h3>
             <p className="t-body mt-3 !text-[0.98rem]">
               SF 네온 디자인을 포근한 밤하늘로 재해석. 눈부심 · 자극을 지양합니다.
             </p>
@@ -238,7 +236,7 @@ export default function Design() {
                 ]}
               />
             </div>
-            <p className="mt-8 text-sm leading-relaxed text-mute">
+            <p className="mt-8 text-sm leading-relaxed text-muted">
               꾸미기 모드(Creative Daylight Mode)는 파스텔 민트, 하늘색, 연보라, 밝은 노랑의 밝은 팔레트로 캐릭터와 꾸미기
               오브젝트 간 명도 대비를 확보하도록 정의했습니다.
             </p>
@@ -247,7 +245,7 @@ export default function Design() {
             <div className="mb-6 flex items-center gap-3">
               <Badge>8주차 · 구현 명세</Badge>
             </div>
-            <h3 className="t-h3 text-ink">Night Buddy · Low-Stimulus</h3>
+            <h3 className="t-h3">Night Buddy · Low-Stimulus</h3>
             <p className="t-body mt-3 !text-[0.98rem]">
               배경을 짙은 네이비와 밤하늘 보라로 전환해 눈부심을 줄이고, 6초 주기의 잔잔한 별빛 애니메이션만 천천히
               움직이도록 정의했습니다.
@@ -267,12 +265,12 @@ export default function Design() {
         <div className="mt-24 border-t border-line-strong pt-16">
           <Reveal className="mb-12 flex items-center gap-3">
             <Badge tone="accent">11주차 · 최종 구현</Badge>
-            <span className="text-sm text-mute">어린이 모드 / 성인 모드 두 테마</span>
+            <span className="text-sm text-muted">어린이 모드 / 성인 모드 두 테마</span>
           </Reveal>
           <div className="grid gap-16 lg:grid-cols-2">
             <Reveal>
-              <p className="font-mono text-xs tracking-[0.2em] text-mute-2">KIDS MODE</p>
-              <h3 className="t-h3 mt-2 text-ink">Colorful Space Playground</h3>
+              <p className="font-mono text-xs tracking-[0.2em] text-faint">KIDS MODE</p>
+              <h3 className="t-h3 mt-2">Colorful Space Playground</h3>
               <DotList
                 className="mt-5"
                 items={['선명한 바이올렛 우주로 밤을 놀이 공간으로 표현', '노랑 · 민트 · 하늘 · 분홍 포인트로 버튼과 아이템 구분', '둥근 큰 버튼, 이모지 아이콘']}
@@ -284,8 +282,8 @@ export default function Design() {
               </div>
             </Reveal>
             <Reveal delay={0.06}>
-              <p className="font-mono text-xs tracking-[0.2em] text-mute-2">ADULT MODE</p>
-              <h3 className="t-h3 mt-2 text-ink">Midnight Sanctuary</h3>
+              <p className="font-mono text-xs tracking-[0.2em] text-faint">ADULT MODE</p>
+              <h3 className="t-h3 mt-2">Midnight Sanctuary</h3>
               <DotList
                 className="mt-5"
                 items={['거의 검은 배경과 반투명 글래스 카드로 눈부심 최소화', '달빛 숲 · 호수 SVG 풍경', '얇은 선 아이콘, 차분한 조명']}
@@ -321,7 +319,7 @@ export default function Design() {
             ],
           ].map(([a, b], i) => (
             <Reveal key={a} delay={i * 0.05} className="border-t border-line-strong pt-6">
-              <h3 className="text-lg font-semibold tracking-tight text-ink">{a}</h3>
+              <h3 className="text-lg font-semibold tracking-tight text-heading">{a}</h3>
               <p className="t-body mt-3 !text-[0.98rem]">{b}</p>
             </Reveal>
           ))}
@@ -340,7 +338,7 @@ export default function Design() {
           </Reveal>
           <Reveal delay={0.06}>
             <p className="t-eyebrow mb-4">Logo</p>
-            <p className="text-5xl font-bold tracking-[0.2em] text-ink md:text-6xl">
+            <p className="text-5xl font-bold tracking-[0.2em] text-heading md:text-6xl">
               ABIT<span className="text-lavender">ER</span>
             </p>
             <p className="t-body mt-6">“ABIT” + 강조된 “ER” + 별 장식 워드마크. 테마 컬러 #1C0C66.</p>
@@ -367,17 +365,17 @@ export default function Design() {
             />
           </Reveal>
           <Reveal delay={0.06}>
-            <p className="mb-6 text-xs font-medium tracking-wide text-mute-2">공통 UI 규격</p>
-            <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
+            <p className="mb-6 text-xs font-medium tracking-wide text-faint">공통 UI 규격</p>
+            <div className="grid grid-cols-2 gap-3">
               {[
                 ['48px+', '터치 영역'],
                 ['16px+', '글자 크기 권장'],
                 ['상시', '하단 탭 노출'],
                 ['분리', '보호자 설정 영역'],
               ].map(([a, b]) => (
-                <div key={b} className="bg-night-950 p-6">
-                  <p className="text-3xl font-semibold tracking-tight text-ivory">{a}</p>
-                  <p className="mt-2 text-sm text-mute">{b}</p>
+                <div key={b} className="surface-card p-6">
+                  <p className="text-3xl font-semibold tracking-tight text-soft-blue">{a}</p>
+                  <p className="mt-2 text-sm text-muted">{b}</p>
                 </div>
               ))}
             </div>
@@ -385,7 +383,7 @@ export default function Design() {
               <div className="mb-4 flex items-center gap-3">
                 <Badge>4주차 · 기획 단계</Badge>
               </div>
-              <h3 className="text-lg font-semibold tracking-tight text-ink">Clean View</h3>
+              <h3 className="text-lg font-semibold tracking-tight text-heading">Clean View</h3>
               <p className="t-body mt-3 !text-[0.95rem]">
                 복잡한 HUD 레이어, 장식용 그리드, 불필요한 UI 요소를 최소화하고 미리보기 영역과 핵심 조작 버튼에 집중하도록
                 구성한 어린이 전용 화면 가독성 설계 원칙. 5주차 설문에서 복잡함 해소 효과 평균 4.5점을 받았습니다.
@@ -422,15 +420,15 @@ export default function Design() {
             ))}
           </tbody>
         </TableWrap>
-        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
+        <div className="mt-16 grid gap-3 md:grid-cols-3">
           {[
             ['요구사항 명시', '스택 · 화면 · 상태 저장'],
             ['금지사항 명시', '어린이 안전 기본값 — GPS · 외부 네트워크 · 채팅 · 결제 · 광고 금지'],
             ['완료 기준 명시', '새로고침 · 연동 테스트'],
           ].map(([a, b]) => (
-            <Reveal key={a} className="bg-night-950 p-7">
-              <p className="font-semibold text-ink">{a}</p>
-              <p className="mt-2 text-sm leading-relaxed text-mute">{b}</p>
+            <Reveal key={a} className="surface-card p-7">
+              <p className="font-semibold text-heading">{a}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{b}</p>
             </Reveal>
           ))}
         </div>

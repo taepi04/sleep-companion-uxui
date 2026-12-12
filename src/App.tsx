@@ -37,13 +37,13 @@ export default function App() {
           e.preventDefault()
           document.getElementById('main')?.focus()
         }}
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-night-950"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-soft-blue focus:px-4 focus:py-2 focus:text-night"
       >
         본문으로 건너뛰기
       </a>
       <Nav route={route} />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Suspense fallback={<div className="min-h-[100svh] bg-night-900" aria-busy="true" />}>
+        <Suspense fallback={<div className="min-h-[100svh] bg-deep" aria-busy="true" />}>
           <Page key={route} />
         </Suspense>
       </main>

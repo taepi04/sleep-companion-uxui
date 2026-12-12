@@ -162,23 +162,23 @@ function MenuBlock({ m, i }: { m: Menu; i: number }) {
       </div>
       <div>
         <div className="flex flex-wrap items-center gap-3">
-          <h3 className="text-[clamp(1.6rem,2.6vw,2.1rem)] font-bold tracking-[-0.035em] text-ink">
+          <h3 className="text-[clamp(1.6rem,2.6vw,2.1rem)] font-bold tracking-[-0.035em] text-heading">
             {m.icon && <span className="mr-2" aria-hidden>{m.icon}</span>}
             {m.name}
           </h3>
-          <span className="font-mono text-sm text-moon">{m.hash}</span>
+          <span className="font-mono text-sm text-soft-blue">{m.hash}</span>
           {m.isNew && <Badge tone="accent">NEW · 구현 단계 추가</Badge>}
         </div>
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <p className="mb-4 text-xs font-medium tracking-wide text-mute-2">주요 내용 및 세부 기능</p>
+            <p className="mb-4 text-xs font-medium tracking-wide text-faint">주요 내용 및 세부 기능</p>
             <DotList items={m.features} />
           </div>
           <div>
-            <p className="mb-4 text-xs font-medium tracking-wide text-mute-2">UX/UI 설계 원칙</p>
+            <p className="mb-4 text-xs font-medium tracking-wide text-faint">UX/UI 설계 원칙</p>
             <ul className="space-y-2.5">
               {m.ux.map((u) => (
-                <li key={u} className="text-[0.95rem] leading-relaxed text-ink-soft">
+                <li key={u} className="text-[0.95rem] leading-relaxed text-body">
                   {u}
                 </li>
               ))}
@@ -253,7 +253,7 @@ export default function Features() {
             {GROWTH.map(([a, b, c]) => (
               <tr key={a}>
                 <td className="whitespace-nowrap">{a}</td>
-                <td className="!font-semibold !text-ivory">{b}</td>
+                <td className="!font-semibold !text-soft-blue">{b}</td>
                 <td>{c}</td>
               </tr>
             ))}
@@ -266,7 +266,7 @@ export default function Features() {
 
       <Section id="access" tone="deep">
         <SectionHeader eyebrow="Sound & Accessibility" title="사운드 및 접근성" source="11주차 기획서 수정본 · 5-3" />
-        <div className="divide-y divide-line border-y border-line">
+        <div className="divide-y divide-divider border-y border-line">
           {[
             ['소리 설정 (상단 🔊)', '전체 끄기, 소리 크기, 배경 음악, 효과음, 글 자동 읽어주기(브라우저 음성)를 따로 켜고 끄기.'],
             ['부드러운 자극', '모든 소리는 천천히 시작하며, 번쩍이는 효과나 갑작스러운 큰 소리를 쓰지 않습니다.'],
@@ -278,7 +278,7 @@ export default function Features() {
             ['한국어 조사 자동 처리', '외계인 이름에 맞춰 이/가, 은/는 등을 자동으로 바꿔 자연스러운 문장을 만듭니다.'],
           ].map(([a, b], i) => (
             <Reveal key={a} delay={i * 0.04} className="grid gap-2 py-8 md:grid-cols-[240px_1fr] md:gap-12">
-              <p className="font-semibold text-ink">{a}</p>
+              <p className="font-semibold text-heading">{a}</p>
               <p className="t-body">{b}</p>
             </Reveal>
           ))}
@@ -305,7 +305,7 @@ export default function Features() {
             ],
           ].map(([a, b], i) => (
             <Reveal key={a} delay={(i % 2) * 0.06} className="border-t border-line-strong pt-6">
-              <h3 className="text-lg font-semibold tracking-tight text-ink">{a}</h3>
+              <h3 className="text-lg font-semibold tracking-tight text-heading">{a}</h3>
               <p className="t-body mt-3 !text-[0.98rem]">{b}</p>
             </Reveal>
           ))}

@@ -245,9 +245,9 @@ const PANEL: [string, string, string][] = [
 
 function Mark({ c }: { c: string }) {
   const map: Record<string, [string, string]> = {
-    '●': ['text-moon', '혼자 성공'],
-    '▲': ['text-ivory', '안내 후 성공'],
-    '✕': ['text-[#ff8fa3]', '실패'],
+    '●': ['text-soft-blue', '혼자 성공'],
+    '▲': ['text-lavender', '안내 후 성공'],
+    '✕': ['text-faint', '실패'],
   }
   const [cls, label] = map[c]
   return (
@@ -270,23 +270,23 @@ function Person({ p }: { p: P }) {
         aria-controls={id}
         className="group grid w-full grid-cols-[1fr_auto] items-center gap-6 py-8 text-left md:grid-cols-[64px_1.2fr_1fr_120px_auto]"
       >
-        <span className="hidden font-mono text-xs text-mute-2 md:block">{p.no}</span>
+        <span className="hidden font-mono text-xs text-faint md:block">{p.no}</span>
         <span>
-          <span className="block text-xl font-semibold tracking-tight text-ink">
-            {p.name} <span className="text-base font-normal text-mute">({p.age})</span>
+          <span className="block text-xl font-semibold tracking-tight text-heading">
+            {p.name} <span className="text-base font-normal text-muted">({p.age})</span>
           </span>
-          <span className="mt-1 block text-sm text-mute">{p.context}</span>
+          <span className="mt-1 block text-sm text-muted">{p.context}</span>
         </span>
-        <span className="hidden text-sm leading-relaxed text-mute md:block">
+        <span className="hidden text-sm leading-relaxed text-muted md:block">
           {p.device}
           <br />
-          <span className="text-mute-2">{p.when} · {p.minutes}분</span>
+          <span className="text-faint">{p.when} · {p.minutes}분</span>
         </span>
         <span className="hidden text-right md:block">
-          <span className="block text-3xl font-semibold tracking-tight text-ivory">{p.sus}</span>
-          <span className="text-xs text-mute-2">SUS · {p.grade}</span>
+          <span className="block text-3xl font-semibold tracking-tight text-soft-blue">{p.sus}</span>
+          <span className="text-xs text-faint">SUS · {p.grade}</span>
         </span>
-        <Plus className={`h-5 w-5 text-mute-2 transition-transform duration-500 group-hover:text-ink ${open ? 'rotate-45' : ''}`} aria-hidden />
+        <Plus className={`h-5 w-5 text-faint transition-transform duration-500 group-hover:text-heading ${open ? 'rotate-45' : ''}`} aria-hidden />
       </button>
       <AnimatePresence initial={false}>
         {open && (
@@ -301,35 +301,35 @@ function Person({ p }: { p: P }) {
             <div className="grid gap-10 pb-12 md:grid-cols-[1.2fr_1fr] md:pl-[64px]">
               <div className="space-y-8">
                 <div className="md:hidden">
-                  <p className="text-sm text-mute">{p.device} · {p.when} · {p.minutes}분</p>
-                  <p className="mt-1 text-sm text-ivory">SUS {p.sus} · {p.grade}</p>
+                  <p className="text-sm text-muted">{p.device} · {p.when} · {p.minutes}분</p>
+                  <p className="mt-1 text-sm text-soft-blue">SUS {p.sus} · {p.grade}</p>
                 </div>
-                <blockquote className="border-l border-moon/40 pl-5 text-lg leading-relaxed text-ink-soft">“{p.quote}”</blockquote>
+                <blockquote className="border-l border-soft-blue/40 pl-5 text-lg leading-relaxed text-body">“{p.quote}”</blockquote>
                 <div>
-                  <p className="mb-3 text-xs font-medium tracking-wide text-mute-2">막혔던 점</p>
+                  <p className="mb-3 text-xs font-medium tracking-wide text-faint">막혔던 점</p>
                   <DotList items={p.blockers} />
                 </div>
                 <div>
-                  <p className="mb-3 text-xs font-medium tracking-wide text-mute-2">개선 제안</p>
+                  <p className="mb-3 text-xs font-medium tracking-wide text-faint">개선 제안</p>
                   <DotList items={p.suggestions} />
                 </div>
               </div>
               <div>
-                <p className="mb-3 text-xs font-medium tracking-wide text-mute-2">
-                  과제 결과 (성공 / 도움 / 실패) · <span className="text-ink-soft">{p.result}</span>
+                <p className="mb-3 text-xs font-medium tracking-wide text-faint">
+                  과제 결과 (성공 / 도움 / 실패) · <span className="text-body">{p.result}</span>
                 </p>
-                <p className="mb-6 text-sm text-mute">{p.role}</p>
-                <p className="mb-4 text-xs font-medium tracking-wide text-mute-2">
+                <p className="mb-6 text-sm text-muted">{p.role}</p>
+                <p className="mb-4 text-xs font-medium tracking-wide text-faint">
                   항목별 만족도 · 평균 {(p.scores.reduce((a, b) => a + b, 0) / 5).toFixed(1)}
                 </p>
                 <ul className="space-y-3">
                   {p.scores.map((s, i) => (
                     <li key={SCORE_LABELS[i]} className="grid grid-cols-[80px_1fr_28px] items-center gap-3 text-sm">
-                      <span className="text-mute">{SCORE_LABELS[i]}</span>
-                      <span className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
-                        <span className="block h-full rounded-full bg-moon/70" style={{ width: `${(s / 5) * 100}%` }} />
+                      <span className="text-muted">{SCORE_LABELS[i]}</span>
+                      <span className="h-1.5 overflow-hidden rounded-full bg-elevated">
+                        <span className="block h-full rounded-full bg-soft-blue/70" style={{ width: `${(s / 5) * 100}%` }} />
                       </span>
-                      <span className="text-right tabular-nums text-ink-soft">{s}/5</span>
+                      <span className="text-right tabular-nums text-body">{s}/5</span>
                     </li>
                   ))}
                 </ul>
@@ -364,8 +364,8 @@ export default function Outcome() {
           source="14주차 사용성 테스트 결과 (2026.12.07)"
         />
         <Reveal className="mb-14">
-          <div className="rounded-2xl border border-line bg-white/[0.02] px-6 py-5 text-[0.95rem] leading-relaxed text-ink-soft">
-            본 테스트는 21~23세 <strong className="text-ivory">실제 참가자 5명</strong>을 대상으로 진행한 사용성 테스트입니다.
+          <div className="rounded-2xl border border-line bg-card px-6 py-5 text-[0.95rem] leading-relaxed text-body">
+            본 테스트는 21~23세 <strong className="text-soft-blue">실제 참가자 5명</strong>을 대상으로 진행한 사용성 테스트입니다.
           </div>
         </Reveal>
 
@@ -383,7 +383,7 @@ export default function Outcome() {
             </TableWrap>
             <Reveal className="mt-8">
               <Note>
-                <span className="font-semibold text-ink-soft">계획과 달라진 점</span> — 13주차 계획은 어린이 5명 · 보호자 5명 · 성인
+                <span className="font-semibold text-body">계획과 달라진 점</span> — 13주차 계획은 어린이 5명 · 보호자 5명 · 성인
                 5명이었으나, 어린이 참가자를 모집하기 어려워 보호자 관점을 겸하는 성인 참가자 5명으로 테스트를 진행했습니다.
               </Note>
             </Reveal>
@@ -415,7 +415,7 @@ export default function Outcome() {
                       return (
                         <tr key={t}>
                           <td className="whitespace-nowrap">
-                            <span className="mr-2 font-mono text-xs text-mute-2">{t}</span>
+                            <span className="mr-2 font-mono text-xs text-faint">{t}</span>
                             {name}
                           </td>
                           {arr.map((m, i) => (
@@ -423,7 +423,7 @@ export default function Outcome() {
                               <Mark c={m} />
                             </td>
                           ))}
-                          <td className={`!text-right tabular-nums ${rate === 100 ? '!text-ink-soft' : '!text-ivory'}`}>{rate}%</td>
+                          <td className={`!text-right tabular-nums ${rate === 100 ? '!text-body' : '!text-soft-blue'}`}>{rate}%</td>
                         </tr>
                       )
                     })}
@@ -437,7 +437,7 @@ export default function Outcome() {
 
         <div className="mt-24">
           <Reveal className="mb-6">
-            <h3 className="t-h3 text-ink">참가자별 결과</h3>
+            <h3 className="t-h3">참가자별 결과</h3>
           </Reveal>
           <div className="border-t border-line">
             {PEOPLE.map((p) => (
@@ -451,7 +451,7 @@ export default function Outcome() {
         <SectionHeader eyebrow="Findings" title="잘 전달된 것과, 다듬어야 할 것." source="14주차 · 4. 공통 발견 사항 · 5. 개선 우선순위" />
         <div className="grid gap-14 md:grid-cols-2">
           <Reveal>
-            <p className="mb-5 text-sm font-semibold text-moon">잘 된 점</p>
+            <p className="mb-5 text-sm font-semibold text-soft-blue">잘 된 점</p>
             <DotList
               items={[
                 '외계인 만들기 · 캐릭터 반응에 대한 호감이 5명 모두 높음',
@@ -462,7 +462,7 @@ export default function Outcome() {
             />
           </Reveal>
           <Reveal delay={0.06}>
-            <p className="mb-5 text-sm font-semibold text-ivory">개선이 필요한 점</p>
+            <p className="mb-5 text-sm font-semibold text-soft-blue">개선이 필요한 점</p>
             <DotList
               items={[
                 '소리 · 오디오: 첫 소리 재생, 무음 상태, 화면 꺼짐 시 정지 (3건)',
@@ -475,7 +475,7 @@ export default function Outcome() {
         </div>
         <div className="mt-20">
           <Reveal className="mb-8">
-            <h3 className="t-h3 text-ink">개선 우선순위</h3>
+            <h3 className="t-h3">개선 우선순위</h3>
           </Reveal>
           <TableWrap caption="개선 우선순위">
             <thead>
@@ -488,8 +488,8 @@ export default function Outcome() {
             <tbody>
               {PRIORITY.map(([a, b, c]) => (
                 <tr key={a}>
-                  <td className="w-16 !text-ivory">{a}</td>
-                  <td className="!text-ink-soft">{b}</td>
+                  <td className="w-16 !text-soft-blue">{a}</td>
+                  <td className="!text-body">{b}</td>
                   <td className="whitespace-nowrap">{c}</td>
                 </tr>
               ))}
@@ -541,19 +541,19 @@ export default function Outcome() {
             <div className="mb-4 flex items-center gap-3">
               <Badge tone="ivory">가상 페르소나 평가 · 7주차</Badge>
             </div>
-            <h3 className="t-h3 text-ink">정성 평가 패널 — 평균 88점</h3>
+            <h3 className="t-h3">정성 평가 패널 — 평균 88점</h3>
             <p className="t-body mt-4 !text-[0.95rem]">
               기획서를 바탕으로 구성한 가상 전문가 페르소나 평가이며, 실제 외부 전문가 심사 결과가 아닙니다.
             </p>
             <div className="mt-8 grid gap-8 sm:grid-cols-2">
               <div>
-                <p className="mb-3 text-xs font-medium text-moon">잘 된 점</p>
+                <p className="mb-3 text-xs font-medium text-soft-blue">잘 된 점</p>
                 <DotList
                   items={['창작 중심의 명확한 차별점', '기능과 사용자 흐름이 유기적으로 연결', 'GPS · 채팅 · 광고 · 결제 배제', 'React 기반 MVP 범위가 구체적']}
                 />
               </div>
               <div>
-                <p className="mb-3 text-xs font-medium text-ivory">보완할 점</p>
+                <p className="mb-3 text-xs font-medium text-soft-blue">보완할 점</p>
                 <DotList items={['실제 어린이 UT 데이터 부족', '드래그 · 저장 · 중복 보상 예외 처리', '접근성 및 기기별 사용성 확인', '보호자 설정과 안내 문구 검증']} />
               </div>
             </div>
@@ -571,7 +571,7 @@ export default function Outcome() {
                 <tr key={a}>
                   <td>{a}</td>
                   <td>{b}</td>
-                  <td className="!text-right !font-semibold !text-ivory">{c}</td>
+                  <td className="!text-right !font-semibold !text-soft-blue">{c}</td>
                 </tr>
               ))}
             </tbody>
@@ -609,7 +609,7 @@ export default function Outcome() {
         </div>
 
         <Reveal className="mb-6">
-          <h3 className="t-h3 text-ink">9-1. 지금까지 투입된 자원 (3~13주차, 11주)</h3>
+          <h3 className="t-h3">9-1. 지금까지 투입된 자원 (3~13주차, 11주)</h3>
         </Reveal>
         <TableWrap caption="투입 자원">
           <thead>
@@ -625,27 +625,27 @@ export default function Outcome() {
               <tr key={a}>
                 <td>{a}</td>
                 <td>{b}</td>
-                <td className="whitespace-nowrap !text-right tabular-nums !text-ink-soft">{c}</td>
+                <td className="whitespace-nowrap !text-right tabular-nums !text-body">{c}</td>
                 <td>{d}</td>
               </tr>
             ))}
             <tr>
               <td>현금 지출 합계</td>
               <td />
-              <td className="!text-right !font-semibold !text-ivory">약 90,000원</td>
+              <td className="!text-right !font-semibold !text-soft-blue">약 90,000원</td>
               <td />
             </tr>
             <tr>
               <td>인건비 환산 포함 총 투입</td>
               <td />
-              <td className="!text-right !font-semibold !text-ivory">약 771,000원</td>
+              <td className="!text-right !font-semibold !text-soft-blue">약 771,000원</td>
               <td />
             </tr>
           </tbody>
         </TableWrap>
 
         <Reveal className="mb-6 mt-20">
-          <h3 className="t-h3 text-ink">9-2. 다음 단계 예산 (검증 + Phase 2, 12주 계획)</h3>
+          <h3 className="t-h3">9-2. 다음 단계 예산 (검증 + Phase 2, 12주 계획)</h3>
         </Reveal>
         <TableWrap caption="다음 단계 예산">
           <thead>
@@ -660,19 +660,19 @@ export default function Outcome() {
               <tr key={a}>
                 <td>{a}</td>
                 <td>{b}</td>
-                <td className="whitespace-nowrap !text-right tabular-nums !text-ink-soft">{c}</td>
+                <td className="whitespace-nowrap !text-right tabular-nums !text-body">{c}</td>
               </tr>
             ))}
             <tr>
               <td>현금 지출 합계 / 인건비 포함</td>
               <td />
-              <td className="whitespace-nowrap !text-right !font-semibold !text-ivory">약 26만 원 / 약 100만 원</td>
+              <td className="whitespace-nowrap !text-right !font-semibold !text-soft-blue">약 26만 원 / 약 100만 원</td>
             </tr>
           </tbody>
         </TableWrap>
 
         <Reveal className="mb-6 mt-20">
-          <h3 className="t-h3 text-ink">9-3. 자원 적정성 판단</h3>
+          <h3 className="t-h3">9-3. 자원 적정성 판단</h3>
         </Reveal>
         <TableWrap caption="자원 적정성">
           <thead>
@@ -689,7 +689,7 @@ export default function Outcome() {
                 <td>{a}</td>
                 <td>{b}</td>
                 <td>{c}</td>
-                <td className={`whitespace-nowrap ${d.startsWith('보완 필요') ? '!text-ivory' : '!text-ink-soft'}`}>{d}</td>
+                <td className={`whitespace-nowrap ${d.startsWith('보완 필요') ? '!text-soft-blue' : '!text-body'}`}>{d}</td>
               </tr>
             ))}
           </tbody>
@@ -704,16 +704,16 @@ export default function Outcome() {
         <div className="grid gap-12 md:grid-cols-3 md:gap-10">
           {ROADMAP.map((r, i) => (
             <Reveal key={r.phase} delay={i * 0.06} className="border-t border-line-strong pt-6">
-              <p className="text-xs text-mute-2">{r.sub}</p>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight text-ink">{r.phase}</h3>
+              <p className="text-xs text-faint">{r.sub}</p>
+              <h3 className="mt-2 text-xl font-semibold tracking-tight text-heading">{r.phase}</h3>
               <ul className="mt-6 space-y-4">
                 {r.items.map(([t, done]) => (
                   <li key={t} className="flex gap-3 text-[0.95rem] leading-relaxed">
                     <span
-                      className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${done ? 'bg-moon' : 'border border-mute-2'}`}
+                      className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${done ? 'bg-soft-blue' : 'border border-faint'}`}
                       aria-hidden
                     />
-                    <span className={done ? 'text-ink-soft' : 'text-mute'}>
+                    <span className={done ? 'text-body' : 'text-muted'}>
                       {t}
                       <span className="sr-only">{done ? ' (완료)' : ' (계획)'}</span>
                     </span>
@@ -728,14 +728,14 @@ export default function Outcome() {
 
       <Section id="conclusion" tone="slate">
         <SectionHeader eyebrow="Impact" title="기대 효과" source="13주차 기획서 최종 수정안 · 10장" />
-        <div className="divide-y divide-line border-y border-line">
+        <div className="divide-y divide-divider border-y border-line">
           {[
             ['어린이', '무서운 그림자와 소리의 정체를 놀이로 확인하고, 매일 같은 순서로 잠자리를 마무리하는 습관 형성'],
             ['보호자', '개인정보 · 광고 걱정 없이 맡길 수 있는 밤 콘텐츠, 아이가 잠든 뒤 자신을 위한 휴식 도구'],
             ['프로젝트', '현금 약 9만 원 · 운영비 0원으로 실제 동작하는 서비스를 만들어, 저비용 AI 바이브 코딩 기획 · 구현 사례 확보'],
           ].map(([a, b], i) => (
             <Reveal key={a} delay={i * 0.05} className="grid gap-2 py-8 md:grid-cols-[200px_1fr] md:gap-12">
-              <p className="text-xl font-semibold tracking-tight text-ink">{a}</p>
+              <p className="text-xl font-semibold tracking-tight text-heading">{a}</p>
               <p className="t-body">{b}</p>
             </Reveal>
           ))}
