@@ -2,6 +2,16 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useEffect, type ReactNode } from 'react'
 import { CHAPTERS, href, type Chapter } from '../lib/router'
+import { Alien, type AlienVariant } from './Alien'
+
+const CHAPTER_ALIEN: Record<string, AlienVariant> = {
+  overview: 'big-smile',
+  research: 'three-smile',
+  strategy: 'one-smile',
+  features: 'big-happy',
+  design: 'sleepy-smile',
+  outcome: 'sleepy-nightcap',
+}
 
 /** 상세 페이지 상단 히어로 + 페이지 내 목차 + 이전/다음 챕터 */
 export function PageShell({
@@ -30,6 +40,13 @@ export function PageShell({
     <>
       <header className="bg-page-hero relative overflow-hidden pb-16 pt-36 md:pb-24 md:pt-48">
         <div className="sky-stars pointer-events-none absolute inset-0 opacity-60" aria-hidden />
+        <div className="glow-moon pointer-events-none absolute -right-24 top-10 hidden h-[420px] w-[420px] lg:block" aria-hidden />
+        <Alien
+          variant={CHAPTER_ALIEN[chapter.id]}
+          float
+          decorative
+          className="pointer-events-none absolute bottom-10 right-[max(2.5rem,calc((100vw-1120px)/2+1rem))] hidden w-[118px] lg:block"
+        />
         <div className="container-x relative">
           <motion.p
             className="t-eyebrow"

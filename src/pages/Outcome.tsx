@@ -701,9 +701,9 @@ export default function Outcome() {
 
       <Section id="roadmap" tone="night">
         <SectionHeader eyebrow="Roadmap" title="로드맵 및 구현 현황" source="11주차 기획서 수정본 · 10장" />
-        <div className="grid gap-12 md:grid-cols-3 md:gap-10">
+        <div className="grid gap-4 md:grid-cols-3">
           {ROADMAP.map((r, i) => (
-            <Reveal key={r.phase} delay={i * 0.06} className="border-t border-line-strong pt-6">
+            <Reveal key={r.phase} delay={i * 0.06} className={`p-7 ${i === 2 ? 'surface-glass' : 'surface-card'}`}>
               <p className="text-xs text-faint">{r.sub}</p>
               <h3 className="mt-2 text-xl font-semibold tracking-tight text-heading">{r.phase}</h3>
               <ul className="mt-6 space-y-4">

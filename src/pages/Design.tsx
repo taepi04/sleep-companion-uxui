@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
+import { Alien } from '../components/Alien'
 import { Figure } from '../components/Figure'
 import { PageShell } from '../components/PageShell'
 import { Badge, DotList, Note, Reveal, Section, SectionHeader, SourceTag, TableWrap } from '../components/ui'
@@ -325,7 +326,7 @@ export default function Design() {
           ))}
         </div>
 
-        <div className="mt-24 grid gap-14 md:grid-cols-2">
+        <div className="mt-24 grid items-center gap-10 md:grid-cols-[1.3fr_1fr] md:gap-14">
           <Reveal>
             <p className="t-eyebrow mb-4">ABITER 외계인</p>
             <p className="t-lead">
@@ -336,7 +337,39 @@ export default function Design() {
               성인 모드에서는 조명을 낮춰 차분하게 보여 줍니다.
             </p>
           </Reveal>
-          <Reveal delay={0.06}>
+          <Reveal delay={0.06} className="relative flex items-center justify-center py-6">
+            <div aria-hidden className="glow-moon absolute h-[320px] w-[320px]" />
+            <Alien variant="big-happy" float className="relative w-[150px] md:w-[180px]" />
+          </Reveal>
+        </div>
+
+        <Reveal className="surface-card mt-16 overflow-hidden p-6 md:p-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <p className="font-semibold text-heading">실제 서비스의 외계인 친구</p>
+            <p className="text-xs text-faint">taepi04.github.io/myabiter · v2.0.0 원본 이미지</p>
+          </div>
+          <ul className="mt-8 grid grid-cols-3 gap-x-4 gap-y-8 sm:grid-cols-6">
+            {(
+              [
+                ['big-happy', '윙크'],
+                ['big-smile', '미소'],
+                ['one-smile', '외눈'],
+                ['three-smile', '세 눈'],
+                ['sleepy-smile', '졸린 눈'],
+                ['sleepy-nightcap', '수면 모자'],
+              ] as const
+            ).map(([v, label]) => (
+              <li key={v} className="flex flex-col items-center">
+                <Alien variant={v} className="w-[64px] md:w-[84px]" />
+                <span className="mt-3 text-xs text-muted">{label}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="t-caption mt-8">눈 · 입 · 꾸미기 파츠를 조합해 표정과 모습이 바뀝니다. (눈 7종 · 입 6종 · 꾸미기 등 — 11주차 3-1)</p>
+        </Reveal>
+
+        <div className="mt-16 grid gap-14 md:grid-cols-2">
+          <Reveal>
             <p className="t-eyebrow mb-4">Logo</p>
             <p className="text-5xl font-bold tracking-[0.2em] text-heading md:text-6xl">
               ABIT<span className="text-lavender">ER</span>

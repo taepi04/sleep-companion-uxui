@@ -2,6 +2,8 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowRight, ArrowUpRight, Flashlight, MoonStar, Mouse, ShieldCheck } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Reveal, Section, SourceTag, Stat } from '../components/ui'
+import { Alien } from '../components/Alien'
+import { asset } from '../components/Figure'
 import { CHAPTERS, SERVICE_URL, href } from '../lib/router'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -9,7 +11,7 @@ const ease = [0.22, 1, 0.36, 1] as const
 function Dunes() {
   // 달빛이 닿은 모래 언덕 — 세 겹의 부드러운 능선
   return (
-    <svg aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38vh] min-h-[220px] w-full" viewBox="0 0 1440 400" preserveAspectRatio="none">
+    <svg aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38vh] min-h-[220px] w-full" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice">
       <defs>
         <linearGradient id="dune-back" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" style={{ stopColor: 'var(--color-soft-blue)', stopOpacity: 0.14 }} />
@@ -22,14 +24,16 @@ function Dunes() {
           <stop offset="1" style={{ stopColor: 'var(--color-deep)' }} />
         </linearGradient>
         <linearGradient id="dune-front" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" style={{ stopColor: 'var(--color-deep)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--color-night)' }} />
+          <stop offset="0" style={{ stopColor: 'var(--color-card)' }} />
+          <stop offset="0.35" style={{ stopColor: 'var(--color-deep)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--color-deep)' }} />
         </linearGradient>
       </defs>
       <path d="M0 210 C 220 150, 380 120, 560 165 S 900 250, 1080 175 S 1330 110, 1440 140 L1440 400 L0 400 Z" fill="url(#dune-back)" />
       <path d="M0 290 C 180 240, 360 200, 600 250 S 980 330, 1200 255 S 1380 225, 1440 240 L1440 400 L0 400 Z" fill="url(#dune-mid)" />
       <path d="M0 290 C 180 240, 360 200, 600 250 S 980 330, 1200 255 S 1380 225, 1440 240" fill="none" style={{ stroke: 'var(--color-soft-blue)', strokeOpacity: 0.28 }} strokeWidth="1.2" />
-      <path d="M0 350 C 260 310, 520 300, 760 335 S 1180 380, 1440 330 L1440 400 L0 400 Z" fill="url(#dune-front)" />
+      <path d="M0 350 C 260 310, 520 300, 760 335 S 1180 380, 1440 330 L1440 401 L0 401 Z" fill="url(#dune-front)" />
+      <path d="M0 350 C 260 310, 520 300, 760 335 S 1180 380, 1440 330" fill="none" style={{ stroke: 'var(--color-soft-blue)', strokeOpacity: 0.12 }} strokeWidth="1" />
     </svg>
   )
 }
@@ -56,14 +60,21 @@ function Hero() {
       <motion.div
         aria-hidden
         style={{ y: moonY }}
-        className="pointer-events-none absolute right-[-14%] top-[7%] w-[min(52vw,420px)] sm:right-[6%] md:right-[10%] md:top-[15%] md:w-[min(30vw,400px)]"
+        className="pointer-events-none absolute right-[3%] top-[8%] w-[min(46vw,420px)] sm:right-[6%] md:right-[10%] md:top-[15%] md:w-[min(30vw,400px)]"
       >
-        <div className="glow-moon absolute -inset-[45%]" />
-        <motion.div
-          className="moon-crescent relative aspect-square w-full"
-          initial={reduce ? false : { opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 0.92, scale: 1 }}
-          transition={{ duration: 1.6, ease }}
+        <div className="glow-moon absolute -inset-[30%] -translate-x-[12%] translate-y-[8%] opacity-80" />
+        <motion.img
+          src={asset('images/moon-crescent.webp')}
+          alt=""
+          width={1100}
+          height={1100}
+          decoding="async"
+          fetchPriority="high"
+          className="moon-render relative -ml-[14%] -mt-[14%] aspect-square w-[128%] max-w-none select-none"
+          draggable={false}
+          initial={reduce ? false : { opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.8, ease }}
         />
       </motion.div>
 
@@ -79,7 +90,7 @@ function Hero() {
         <motion.p className="mt-5 text-[clamp(1.2rem,2.4vw,1.75rem)] font-semibold tracking-[-0.025em] text-soft-blue" {...enter(0.32)}>
           밤을 함께 건너는 외계인 친구
         </motion.p>
-        <motion.div className="mt-10 flex flex-wrap items-center gap-3" {...enter(0.46)}>
+        <motion.div className="mt-10 flex max-w-sm flex-col gap-3 min-[440px]:max-w-none min-[440px]:flex-row min-[440px]:flex-wrap min-[440px]:items-center" {...enter(0.46)}>
           <a href={href('overview')} className="btn btn-primary">
             기획 살펴보기 <ArrowRight className="h-4 w-4" aria-hidden />
           </a>
@@ -202,6 +213,7 @@ export default function Home() {
               sub: 'Colorful Space Playground',
               menus: '홈 · 만들기 · 내 친구 · 내 행성 · 밤 모험 · 잠자리 · 보물함',
               count: '7',
+              alien: 'big-happy' as const,
               colors: ['#1C0C66', '#6B3BFF', '#FFC83D', '#2FD8B0', '#3FD0FF', '#FF5FA2'],
             },
             {
@@ -210,10 +222,13 @@ export default function Home() {
               sub: 'Midnight Sanctuary',
               menus: '밤 공간 · 대화 · 사운드 · 생각 비우기 · 감정 기록 · 수면 타이머',
               count: '6',
+              alien: 'sleepy-nightcap' as const,
               colors: ['#06070F', '#6B45F0', '#9D7BFF', '#7FE6D3', '#ECEBFF'],
             },
           ].map((m, i) => (
-            <Reveal key={m.mode} delay={i * 0.08} className="surface-card flex flex-col p-8 md:p-12">
+            <Reveal key={m.mode} delay={i * 0.08} className="surface-card relative flex flex-col overflow-hidden p-8 md:p-12">
+              <div aria-hidden className={`pointer-events-none absolute -right-16 -top-16 h-64 w-64 ${i === 0 ? 'glow-lavender' : 'glow-moon'}`} />
+              <Alien variant={m.alien} className="absolute right-6 top-8 w-[72px] sm:right-10 sm:w-[96px] md:w-[110px]" />
               <p className="font-mono text-xs tracking-[0.2em] text-faint">{m.mode}</p>
               <h3 className="mt-4 text-3xl font-bold tracking-[-0.035em] text-heading md:text-4xl">{m.name}</h3>
               <p className="mt-2 text-muted">{m.sub}</p>
@@ -325,9 +340,7 @@ export default function Home() {
             <div aria-hidden className="glow-moon pointer-events-none absolute -bottom-1/2 left-1/2 h-[140%] w-[80%] -translate-x-1/2" />
             <div aria-hidden className="glow-lavender pointer-events-none absolute -right-[10%] -top-1/2 h-full w-1/2" />
             <div className="relative">
-              <span className="icon-orb">
-                <MoonStar className="h-5 w-5" strokeWidth={1.7} aria-hidden />
-              </span>
+              <Alien variant="big-smile" float className="mx-auto w-[84px] md:w-[104px]" />
               <p className="mt-8 text-[clamp(1.5rem,3.2vw,2.4rem)] font-semibold leading-snug tracking-[-0.035em] text-heading">
                 “어두운 곳이 무서울 땐,
                 <br />

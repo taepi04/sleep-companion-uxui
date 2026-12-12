@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, HeartPulse, LockKeyhole, MessageSquareOff } from 'lucide-react'
 import { Figure } from '../components/Figure'
 import { PageShell } from '../components/PageShell'
 import { Badge, Note, Reveal, Section, SectionHeader, SourceTag, TableWrap } from '../components/ui'
@@ -306,10 +306,13 @@ export default function Strategy() {
           lead="어린이의 안전한 이용 환경을 보장하고 정서적 압박을 배제하기 위한 정책입니다."
           source="4주차 기획서 · 3장"
         />
-        <div className="grid gap-12 md:grid-cols-3 md:gap-10">
+        <div className="grid gap-4 md:grid-cols-3">
           {GUIDES.map((g, i) => (
-            <Reveal key={g.no} delay={i * 0.06} className="border-t border-line-strong pt-8">
-              <p className="font-mono text-xs text-faint">{g.no}</p>
+            <Reveal key={g.no} delay={i * 0.06} className="surface-glass p-8">
+              <span className="icon-orb">
+                {i === 0 ? <LockKeyhole className="h-5 w-5" strokeWidth={1.7} aria-hidden /> : i === 1 ? <MessageSquareOff className="h-5 w-5" strokeWidth={1.7} aria-hidden /> : <HeartPulse className="h-5 w-5" strokeWidth={1.7} aria-hidden />}
+              </span>
+              <p className="mt-7 font-mono text-xs text-faint">{g.no}</p>
               <h3 className="t-h3 mt-3">{g.name}</h3>
               <p className="t-body mt-4 !text-[0.98rem]">{g.d}</p>
             </Reveal>

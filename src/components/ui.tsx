@@ -52,7 +52,7 @@ export function Section({
   wide?: boolean
 }) {
   return (
-    <section id={id} className={`${toneClass[tone]} py-24 md:py-36 ${className}`} style={{ scrollMarginTop: 72 }}>
+    <section id={id} className={`${toneClass[tone]} overflow-x-clip py-24 md:py-36 ${className}`} style={{ scrollMarginTop: 72 }}>
       <div className={wide ? 'container-wide' : 'container-x'}>{children}</div>
     </section>
   )
@@ -129,6 +129,9 @@ export function TableWrap({ children, caption }: { children: ReactNode; caption?
           {children}
         </table>
       </div>
+      <p className="t-caption mt-3 md:hidden" aria-hidden>
+        ← 표는 옆으로 밀어서 볼 수 있어요
+      </p>
     </Reveal>
   )
 }
@@ -138,7 +141,7 @@ export function Stat({ value, unit, label, sub }: { value: string; unit?: string
   return (
     <div className="border-t border-line-strong pt-6">
       <div className="flex items-baseline gap-1 text-title">
-        <span className="text-5xl font-semibold tracking-[-0.04em] md:text-6xl">{value}</span>
+        <span className="text-[2.6rem] font-semibold tracking-[-0.04em] sm:text-5xl md:text-6xl">{value}</span>
         {unit && <span className="text-xl font-medium text-body">{unit}</span>}
       </div>
       <p className="mt-3 text-[0.95rem] font-medium text-heading">{label}</p>

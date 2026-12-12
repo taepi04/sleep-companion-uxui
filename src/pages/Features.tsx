@@ -292,7 +292,7 @@ export default function Features() {
           lead="위치 · 대화 · 결제 · 광고를 배제하고, 정서적 압박이 없는 상호작용을 설계했습니다."
           source="11주차 기획서 수정본 · 8장"
         />
-        <div className="grid gap-x-14 gap-y-12 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[
             ['개인정보 수집 없음', '회원가입, 이름 · 연락처 · 위치(GPS) 입력이 없습니다. 모든 기록은 사용하는 기기 브라우저의 localStorage에만 저장되고 서버로 보내지 않습니다.'],
             ['안전한 상호작용', '공개 채팅과 사용자 간 대화 기능이 없습니다. 성인 모드 대화와 생각 비우기 내용은 저장하지 않습니다.'],
@@ -304,7 +304,7 @@ export default function Features() {
               '그래픽은 SVG · CSS · 이모지, 소리는 Web Audio API로 직접 만들어 외부 이미지 · 오디오 · 유료 에셋을 쓰지 않습니다. 자장가는 저작권이 만료된 곡과 자체 제작곡만 사용합니다.',
             ],
           ].map(([a, b], i) => (
-            <Reveal key={a} delay={(i % 2) * 0.06} className="border-t border-line-strong pt-6">
+            <Reveal key={a} delay={(i % 3) * 0.06} className="surface-card p-7">
               <h3 className="text-lg font-semibold tracking-tight text-heading">{a}</h3>
               <p className="t-body mt-3 !text-[0.98rem]">{b}</p>
             </Reveal>

@@ -1,3 +1,4 @@
+import { Gamepad2, HeartHandshake, Palette, ShieldCheck, Star } from 'lucide-react'
 import { PageShell } from '../components/PageShell'
 import { Note, PullQuote, Reveal, Section, SectionHeader, TableWrap } from '../components/ui'
 import { CHAPTERS } from '../lib/router'
@@ -6,18 +7,21 @@ const chapter = CHAPTERS[0]
 
 const VALUES = [
   {
+    icon: Palette,
     en: 'Creativity',
     ko: '창의성',
     d: '몸 색 · 모양 · 눈 · 입 · 안테나 · 날개 · 뿔 · 액세서리 조합과 성격 · 능력 · 이름 설정으로 나만의 외계인을 만듭니다.',
   },
-  { en: 'Fun', ko: '재미', d: '행성 꾸미기, 그림자 변신 게임, 소리 맞히기, 선택형 동화로 놀이에 몰입합니다.' },
-  { en: 'Engagement', ko: '참여', d: '별을 모아 성장 단계를 올리고 아이템을 여는 능동적 성장 경험을 만듭니다.' },
+  { icon: Gamepad2, en: 'Fun', ko: '재미', d: '행성 꾸미기, 그림자 변신 게임, 소리 맞히기, 선택형 동화로 놀이에 몰입합니다.' },
+  { icon: Star, en: 'Engagement', ko: '참여', d: '별을 모아 성장 단계를 올리고 아이템을 여는 능동적 성장 경험을 만듭니다.' },
   {
+    icon: HeartHandshake,
     en: 'Support',
     ko: '정서적 지원',
     d: '공감 먼저 → 안심 → 함께할 일 제안 순서의 대화, 잠자리 루틴, 성인용 감정 기록 · 생각 비우기를 제공합니다.',
   },
   {
+    icon: ShieldCheck,
     en: 'Safety',
     ko: '안전성',
     d: '회원가입 · 위치 · 개인정보 수집이 없고, 번쩍임 · 큰 소리를 배제하며, 위기 표현 시 상담 전화를 안내합니다.',
@@ -107,14 +111,21 @@ export default function Overview() {
 
       <Section id="values" tone="night">
         <SectionHeader eyebrow="5 Core Values" title="다섯 가지 핵심 가치" source="11주차 기획서 수정본 · 1-2" />
-        <div className="divide-y divide-divider border-y border-line">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
           {VALUES.map((v, i) => (
-            <Reveal key={v.en} delay={i * 0.04} className="grid gap-3 py-9 md:grid-cols-[220px_1fr] md:gap-12">
-              <div>
-                <p className="font-mono text-xs tracking-widest text-soft-blue">{v.en}</p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-heading">{v.ko}</h3>
-              </div>
-              <p className="t-body self-center">{v.d}</p>
+            <Reveal
+              key={v.en}
+              delay={i * 0.05}
+              className={`surface-card flex flex-col p-7 transition-colors duration-500 hover:bg-elevated lg:col-span-2 ${
+                i >= 3 ? 'lg:col-span-3' : ''
+              }`}
+            >
+              <span className="icon-orb">
+                <v.icon className="h-5 w-5" strokeWidth={1.7} aria-hidden />
+              </span>
+              <p className="mt-7 font-mono text-xs tracking-widest text-soft-blue">{v.en}</p>
+              <h3 className="mt-1.5 text-2xl font-semibold tracking-tight text-heading">{v.ko}</h3>
+              <p className="mt-3 text-[0.98rem] leading-relaxed text-body">{v.d}</p>
             </Reveal>
           ))}
         </div>
