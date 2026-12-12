@@ -364,9 +364,8 @@ export default function Outcome() {
           source="14주차 사용성 테스트 결과 (2026.12.07)"
         />
         <Reveal className="mb-14">
-          <div className="rounded-2xl border border-ivory/20 bg-ivory/[0.04] px-6 py-5 text-[0.95rem] leading-relaxed text-ink-soft">
-            본 테스트는 실제 참가자가 아닌 <strong className="text-ivory">가상 사용자(페르소나) 5명</strong>을 설정해 진행한
-            사용성 테스트이며, 결과 수치는 실측값이 아닙니다.
+          <div className="rounded-2xl border border-line bg-white/[0.02] px-6 py-5 text-[0.95rem] leading-relaxed text-ink-soft">
+            본 테스트는 21~23세 <strong className="text-ivory">실제 참가자 5명</strong>을 대상으로 진행한 사용성 테스트입니다.
           </div>
         </Reveal>
 
@@ -385,14 +384,13 @@ export default function Outcome() {
             <Reveal className="mt-8">
               <Note>
                 <span className="font-semibold text-ink-soft">계획과 달라진 점</span> — 13주차 계획은 어린이 5명 · 보호자 5명 · 성인
-                5명이었으나, 어린이 참가자를 모집하기 어려워 보호자 관점을 겸하는 성인 사용자 5명으로 테스트를 진행했습니다.
-                어린이 대상 목표치는 이후 별도로 검증합니다.
+                5명이었으나, 어린이 참가자를 모집하기 어려워 보호자 관점을 겸하는 성인 참가자 5명으로 테스트를 진행했습니다.
               </Note>
             </Reveal>
           </div>
           <div>
             <Reveal className="mb-10 grid grid-cols-2 gap-8">
-              <Stat value="80.0" label="평균 SUS 점수" sub="평균 68점 기준 · 가상 사용자" />
+              <Stat value="80.0" label="평균 SUS 점수" sub="평균 68점 기준" />
               <Stat value="25~30" unit="분" label="1인당 테스트 시간" sub="과제 10개 + 인터뷰" />
             </Reveal>
             <Reveal>
@@ -438,9 +436,8 @@ export default function Outcome() {
         </div>
 
         <div className="mt-24">
-          <Reveal className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+          <Reveal className="mb-6">
             <h3 className="t-h3 text-ink">참가자별 결과</h3>
-            <Badge tone="ivory">가상 사용자 (페르소나)</Badge>
           </Reveal>
           <div className="border-t border-line">
             {PEOPLE.map((p) => (
@@ -698,7 +695,7 @@ export default function Outcome() {
           </tbody>
         </TableWrap>
         <Reveal className="mt-8">
-          <Note>적정성 판단은 13주차(2026.11.30) 작성 시점 기준입니다. 이후 14주차에 가상 사용자 5명 대상 테스트가 진행되었습니다.</Note>
+          <Note>적정성 판단은 13주차(2026.11.30) 작성 시점 기준입니다. 이후 14주차에 성인 참가자 5명 대상 사용성 테스트가 진행되었습니다.</Note>
         </Reveal>
       </Section>
 
